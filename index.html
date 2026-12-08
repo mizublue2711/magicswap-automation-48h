@@ -1,0 +1,3740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="maison">
+<title>MagicSwap × Skylink Lab — Bàn giao Bước 1 &amp; Kịch bản Tập 1 (Avery Art Direction)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Deep Purple-Tinted Dark Mode Palette & Surfaces */
+  --background: #0d0a14;
+  --surface-container-low: #151022;
+  --surface-container: #1e1730;
+  --surface-container-high: #281f40;
+
+  /* Type (High Contrast on Deep Purple Dark Mode) */
+  --on-surface: #f5f2fa;
+  --on-surface-variant: #c2b9d4;
+
+  /* Rules */
+  --outline: #4a3b6b;
+  --outline-variant: #32274a;
+
+  /* MagicSwap Logo Gradient Stops (sampled from public/brand/magic swap logo.jpeg) */
+  --ms-violet: #a559f1;
+  --ms-magenta: #f03fb4;
+  --ms-rose: #f63286;
+  --ms-coral: #fb4760;
+  --ms-orange: #fe5f3f;
+  --ms-gradient: linear-gradient(135deg, #a559f1 0%, #f03fb4 42%, #fb4760 76%, #fe5f3f 100%);
+  --ms-gradient-h: linear-gradient(90deg, #a559f1 0%, #f03fb4 42%, #fb4760 76%, #fe5f3f 100%);
+  --ms-glow: 0 0 26px rgba(240, 63, 180, 0.28), 0 0 48px rgba(165, 89, 241, 0.16);
+  --ms-glow-strong: 0 6px 24px rgba(240, 63, 180, 0.38), 0 0 42px rgba(251, 71, 96, 0.2);
+
+  /* Accents (Synchronized with MagicSwap Logo Gradient) */
+  --primary: #f5f2fa;
+  --on-primary: #ffffff;
+  --primary-container: #26193b;
+  --on-primary-container: #f5f2fa;
+  --secondary: #9c90b6;
+  --tertiary: #f25cb8;
+  --error: #fb5f73;
+  --on-error: #0d0a14;
+
+  /* Data series */
+  --data-1: #f03fb4;
+  --data-2: #a559f1;
+  --data-3: #fb4760;
+  --data-4: #fe5f3f;
+  --data-context: #5b4e7a;
+
+  /* Fonts (Vietnamese-native couture pairing honoring Maison) */
+  --font-headline: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-label: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Shape (Maison square geometry) */
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  /* Style effects */
+  --hairline: 1px solid var(--outline);
+  --hairline-soft: 1px solid var(--outline-variant);
+  --hairline-champagne: 1px solid var(--tertiary);
+  --hairline-ivory: 1px solid var(--on-surface);
+  --tracking-mast: 0.36em;
+  --tracking-label: 0.16em;
+  --tracking-button: 0.14em;
+
+  /* Holographic simulator accent tokens (for Act 3 Remotion HUD preview) */
+  --holo-bg: #0a0712;
+  --holo-border: #a559f1;
+  --holo-scan: #f03fb4;
+  --avery-warm: #fe5f3f;
+  --avery-rose: #f63286;
+
+  /* 3. Shared Foundation Tokens */
+  --positive: #6ee7b7;
+  --warning: #f59e8b;
+  --focus: #f03fb4;
+
+  /* Narrative Type Scale */
+  --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 4.1rem);
+  --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.55rem);
+  --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(165, 89, 241, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 35% at 85% 20%, rgba(240, 63, 180, 0.07), transparent 65%);
+  background-repeat: no-repeat;
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+/* Top subtle MagicSwap gradient reading progress bar */
+.page-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(50, 39, 74, 0.65);
+  z-index: 50;
+  pointer-events: none;
+}
+.page-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ms-gradient-h);
+  box-shadow: 0 0 12px rgba(240, 63, 180, 0.55);
+  transition: width 80ms linear;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg) var(--space-3xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Top Status Bar (static flow, clean editorial band) */
+.dossier-header {
+  border-bottom: var(--hairline);
+  padding: var(--space-md) 0;
+  margin-bottom: var(--space-2xl);
+}
+.dossier-header-inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--ms-gradient-h);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.top-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+.top-nav a {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.top-nav a:hover, .top-nav a:focus-visible {
+  color: var(--on-surface);
+  border-bottom-color: var(--tertiary);
+}
+.header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.gate-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid transparent;
+  color: var(--on-surface);
+  background:
+    linear-gradient(var(--surface-container-low), var(--surface-container-low)) padding-box,
+    var(--ms-gradient-h) border-box;
+  box-shadow: 0 0 16px rgba(240, 63, 180, 0.16);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+/* Minimal VI | EN Language Switcher */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: var(--hairline);
+  background: var(--surface-container-low);
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--secondary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  min-height: 28px;
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-out), background var(--dur-micro) var(--ease-out);
+}
+.lang-btn:hover {
+  color: var(--on-surface);
+}
+.lang-btn.is-active {
+  background: var(--ms-gradient);
+  color: #ffffff;
+  font-weight: 600;
+}
+.gate-pill.is-approved {
+  background: var(--surface-container-low);
+  border-color: var(--positive);
+  color: var(--positive);
+  box-shadow: 0 0 14px rgba(110, 231, 183, 0.16);
+}
+.gate-pill.is-revision {
+  background: var(--surface-container-low);
+  border-color: var(--error);
+  color: var(--error);
+  box-shadow: 0 0 14px rgba(251, 95, 115, 0.18);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ms-gradient);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.gate-pill.is-approved .status-dot,
+.gate-pill.is-revision .status-dot {
+  background: currentColor;
+}
+
+/* Masthead & Hero (Maison centered axis for title, left-aligned prose measure) */
+.masthead {
+  text-align: center;
+  padding: var(--space-xl) 0 var(--space-2xl);
+  border-bottom: var(--hairline-soft);
+}
+.masthead-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-mast);
+  color: var(--tertiary);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline);
+  display: inline-block;
+  margin-bottom: var(--space-lg);
+}
+.display-title {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--display-size);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0 auto;
+  max-width: 22ch;
+}
+.display-title em {
+  font-style: italic;
+  background: var(--ms-gradient-h);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.title-subline {
+  margin-top: var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--tertiary);
+}
+/* Avery Hero Byline & Circular Portrait System */
+.avery-hero-byline {
+  margin: var(--space-lg) auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: 0.55rem 1.15rem 0.55rem 0.65rem;
+  background: var(--surface-container-low);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--surface-container-low), var(--surface-container-low)),
+    var(--ms-gradient-h);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 0 22px rgba(165, 89, 241, 0.18);
+  text-align: left;
+  max-width: 100%;
+}
+.avery-hero-byline .title-subline {
+  margin-top: 0;
+  line-height: 1.45;
+}
+.avery-portrait-ring {
+  padding: 2.5px;
+  border-radius: 50%;
+  background: var(--ms-gradient);
+  box-shadow: 0 0 18px rgba(240, 63, 180, 0.32);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.avery-portrait-img {
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  background: var(--surface-container-high);
+}
+.avery-portrait-hero {
+  width: 58px;
+  height: 58px;
+}
+.avery-portrait-card {
+  width: 68px;
+  height: 68px;
+}
+.avery-portrait-sm {
+  width: 36px;
+  height: 36px;
+}
+.avery-note-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.avery-note-top-meta {
+  flex: 1;
+  min-width: 0;
+}
+.avery-note-top .avery-note-head {
+  margin-bottom: 0;
+}
+.avery-cue-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+.avery-cue-head strong {
+  margin-bottom: 0;
+}
+.lede {
+  margin: var(--space-lg) auto 0;
+  max-width: 56ch;
+  font-weight: 300;
+  font-size: var(--subhead-size);
+  line-height: 1.55;
+  color: var(--on-surface-variant);
+}
+
+/* Avery Director Monologue Card (single inset object) */
+.avery-note {
+  margin: var(--space-xl) auto 0;
+  max-width: 68ch;
+  background: var(--surface-container-low);
+  border-top: 2px solid transparent;
+  border-image: var(--ms-gradient-h) 1 0 0 0;
+  border-bottom: var(--hairline-soft);
+  padding: var(--space-lg) var(--space-xl);
+  text-align: left;
+}
+.avery-note-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.avery-badge {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--tertiary);
+}
+.avery-signature {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+.avery-note p {
+  margin: 0;
+  color: var(--on-surface);
+}
+.avery-note p + p {
+  margin-top: var(--space-sm);
+}
+
+/* Key Figures Row (Maison Treatment 2: hairline-topped, no boxes) */
+.key-figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-2xl);
+}
+.figure-item {
+  border-top: var(--hairline);
+  padding-top: var(--space-md);
+  text-align: center;
+}
+.figure-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--secondary);
+}
+.figure-value {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: var(--space-xs) 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.figure-caption {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: var(--tertiary);
+}
+
+/* Narrative Sections */
+.story-section {
+  padding-top: var(--space-3xl);
+}
+.section-opener {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+.section-index {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-mast);
+  color: var(--tertiary);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--hairline);
+  display: inline-block;
+  margin-bottom: var(--space-md);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--headline-size);
+  line-height: 1.12;
+  color: var(--on-surface);
+  margin: 0 auto;
+  max-width: 28ch;
+}
+.section-subline {
+  margin: var(--space-sm) auto 0;
+  max-width: 60ch;
+  color: var(--on-surface-variant);
+  font-weight: 300;
+}
+
+.prose-block {
+  max-width: 66ch;
+  margin: 0 auto var(--space-xl);
+}
+.prose-block p {
+  margin: 0 0 var(--space-md);
+}
+.avery-cue {
+  border-left: 2px solid transparent;
+  border-image: linear-gradient(180deg, var(--ms-violet), var(--ms-magenta), var(--ms-orange)) 0 0 0 1;
+  padding-left: var(--space-md);
+  margin: var(--space-lg) auto;
+  max-width: 64ch;
+  color: var(--on-surface);
+  font-style: italic;
+}
+.avery-cue strong {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tertiary);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+/* Store Evidence Strip (MagicSwap iOS vs Android) */
+.split-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+.hairline-panel {
+  border-top: var(--hairline);
+  padding-top: var(--space-md);
+}
+.hairline-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.panel-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--tertiary);
+}
+.panel-stat {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+}
+.panel-stat.is-warn { color: var(--error); }
+.panel-stat.is-good { color: var(--positive); }
+.hairline-panel h3 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--subhead-size);
+  margin: 0 0 var(--space-sm);
+  color: var(--on-surface);
+}
+.hairline-panel p, .hairline-panel ul {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+}
+.hairline-panel ul {
+  padding-left: var(--space-md);
+  margin-top: var(--space-xs);
+}
+.hairline-panel li + li { margin-top: var(--space-xs); }
+
+/* Maison Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: var(--space-xl) 0;
+  border-top: 2px solid transparent;
+  border-image: var(--ms-gradient-h) 1 0 0 0;
+  border-bottom: var(--hairline);
+}
+table.maison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+.maison-table th {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tertiary);
+  padding: var(--space-md) var(--space-sm);
+  border-bottom: var(--hairline);
+  vertical-align: bottom;
+}
+.maison-table td {
+  padding: var(--space-md) var(--space-sm);
+  border-bottom: var(--hairline-soft);
+  vertical-align: top;
+  color: var(--on-surface-variant);
+}
+.maison-table tr:last-child td { border-bottom: none; }
+.maison-table td.cell-primary {
+  color: var(--on-surface);
+  font-weight: 500;
+}
+.maison-table .mono-note {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--tertiary);
+  margin-top: var(--space-xs);
+  font-variant-numeric: tabular-nums;
+}
+.maison-table .row-highlight td {
+  background: var(--surface-container-low);
+}
+
+/* Charts (Maison Data Viz: 1-1.5px lines, direct labels, no frame) */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl);
+  margin-top: var(--space-2xl);
+}
+.chart-figure {
+  margin: 0;
+  border-top: var(--hairline);
+  padding-top: var(--space-md);
+}
+.chart-title {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+  text-align: center;
+  margin: 0 0 var(--space-xs);
+}
+.chart-meta {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-md);
+}
+.chart-svg-box {
+  width: 100%;
+  min-height: 260px;
+}
+.chart-svg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.chart-caption {
+  border-top: var(--hairline-soft);
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.chart-caption .cap-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tertiary);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+/* Concept Cards (Section 02) */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+.concept-card {
+  background: var(--surface-container-low);
+  border-top: 2px solid transparent;
+  border-image: var(--ms-gradient-h) 1 0 0 0;
+  border-bottom: var(--hairline-soft);
+  padding: var(--space-lg);
+}
+.concept-card h3 {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: var(--subhead-size);
+  margin: var(--space-xs) 0 var(--space-sm);
+  color: var(--on-surface);
+}
+.concept-triad {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  border-top: var(--hairline-soft);
+  padding-top: var(--space-md);
+}
+.triad-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--space-sm);
+  font-size: 0.92rem;
+}
+.triad-key {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tertiary);
+}
+
+/* Interactive Episode 1 Storyboard & Transparent Simulator (Section 03) */
+.simulator-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-2xl);
+  align-items: start;
+  margin-top: var(--space-xl);
+}
+.act-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.act-btn {
+  background: transparent;
+  border: var(--hairline-soft);
+  color: var(--secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.act-btn:hover {
+  color: var(--on-surface);
+  border-color: var(--tertiary);
+}
+.act-btn.is-active {
+  background: var(--ms-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  font-weight: 500;
+  box-shadow: 0 2px 14px rgba(240, 63, 180, 0.32);
+}
+.beat-detail-panel {
+  background: var(--surface-container-low);
+  border-top: 2px solid transparent;
+  border-image: var(--ms-gradient-h) 1 0 0 0;
+  padding: var(--space-lg);
+}
+.beat-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--tertiary);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline-soft);
+  margin-bottom: var(--space-md);
+}
+.beat-title {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  margin: 0 0 var(--space-sm);
+  color: var(--on-surface);
+}
+.beat-spec-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.beat-spec-item {
+  border-top: var(--hairline-soft);
+  padding-top: var(--space-sm);
+}
+.beat-spec-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+  display: block;
+  margin-bottom: 2px;
+}
+.beat-vo-quote {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background: var(--surface-container);
+  border-left: 2px solid var(--tertiary);
+  font-style: italic;
+  color: var(--on-surface);
+}
+.beat-vo-quote span {
+  display: block;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin-bottom: var(--space-xs);
+}
+
+/* Outfit Switcher Row inside Act 3 */
+.outfit-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+.outfit-chip {
+  background: var(--surface-container);
+  border: var(--hairline-soft);
+  color: var(--on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.outfit-chip:hover {
+  border-color: var(--tertiary);
+  color: var(--on-surface);
+}
+.outfit-chip.is-active {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--primary-container), var(--primary-container)) padding-box,
+    var(--ms-gradient-h) border-box;
+  color: var(--on-surface);
+  box-shadow: 0 0 14px rgba(240, 63, 180, 0.22);
+}
+
+/* Transparent Holographic Phone Stage */
+.holo-stage-wrap {
+  border-top: 2px solid transparent;
+  border-image: var(--ms-gradient-h) 1 0 0 0;
+  padding-top: var(--space-md);
+}
+.holo-stage-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-xs);
+}
+.holo-progress-track {
+  width: 100%;
+  height: 4px;
+  background: var(--surface-container);
+  margin-bottom: var(--space-md);
+  overflow: hidden;
+}
+.holo-progress-fill {
+  height: 100%;
+  width: 12.5%;
+  background: var(--ms-gradient-h);
+  box-shadow: 0 0 12px rgba(240, 63, 180, 0.55);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.holo-viewport {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  max-width: 360px;
+  margin: 0 auto;
+  background:
+    linear-gradient(var(--holo-bg), var(--holo-bg)) padding-box,
+    var(--ms-gradient) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: var(--ms-glow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-md);
+}
+.holo-backdrop-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--secondary);
+  display: flex;
+  justify-content: space-between;
+  border-bottom: var(--hairline-soft);
+  padding-bottom: var(--space-xs);
+}
+.holo-canvas-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+.holo-hud-panel {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(color-mix(in srgb, var(--background) 78%, transparent), color-mix(in srgb, var(--background) 78%, transparent)) padding-box,
+    var(--ms-gradient) border-box;
+  box-shadow: 0 0 18px rgba(165, 89, 241, 0.22), inset 0 0 18px rgba(240, 63, 180, 0.08);
+  padding: var(--space-sm);
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.holo-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--ms-gradient-h);
+  box-shadow: 0 0 14px rgba(240, 63, 180, 0.85);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+.holo-scanline.is-sweeping {
+  animation: scanSweep 520ms var(--ease-out) forwards;
+}
+@keyframes scanSweep {
+  0% { opacity: 0.95; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(240px); }
+}
+.mannequin-box {
+  border-right: var(--hairline-soft);
+  padding-right: var(--space-xs);
+  text-align: center;
+}
+.mannequin-box svg {
+  width: 68px;
+  height: 120px;
+  display: block;
+  margin: 0 auto;
+}
+.mannequin-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--holo-scan);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+.snapshot-frame {
+  position: relative;
+  text-align: center;
+}
+.snapshot-frame svg {
+  width: 100%;
+  max-height: 185px;
+  display: block;
+  margin: 0 auto;
+}
+.pixel-lock-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: var(--space-xs);
+}
+.lock-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--positive);
+  border: var(--hairline-soft);
+  padding: 3px 5px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.holo-accept-btn {
+  width: 100%;
+  min-height: 44px;
+  background: var(--ms-gradient);
+  color: #ffffff;
+  border: none;
+  box-shadow: var(--ms-glow-strong);
+  text-shadow: 0 1px 2px rgba(13, 10, 20, 0.45);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.holo-accept-btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 8px 28px rgba(240, 63, 180, 0.48), 0 0 46px rgba(254, 95, 63, 0.25);
+}
+.holo-accept-btn:active {
+  transform: scale(0.98);
+}
+.holo-subtitle-bar {
+  position: relative;
+  z-index: 2;
+  background: color-mix(in srgb, var(--background) 86%, transparent);
+  border: var(--hairline-soft);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--on-surface);
+}
+.holo-controls-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* Buttons (Maison square geometry + MagicSwap Gradient CTA) */
+.btn-primary {
+  background: var(--ms-gradient);
+  color: #ffffff;
+  border: none;
+  box-shadow: var(--ms-glow-strong);
+  text-shadow: 0 1px 2px rgba(13, 10, 20, 0.45);
+  padding: 0.75rem 1.5rem;
+  min-height: 44px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-button);
+  cursor: pointer;
+  transition: filter var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 8px 28px rgba(240, 63, 180, 0.48), 0 0 46px rgba(254, 95, 63, 0.25);
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--tertiary);
+  border: var(--hairline-champagne);
+  padding: 0.75rem 1.5rem;
+  min-height: 44px;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-button);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.btn-secondary:hover {
+  background: var(--primary-container);
+  color: var(--on-surface);
+}
+.btn-danger-outline {
+  background: transparent;
+  color: var(--error);
+  border: 1px solid var(--error);
+  padding: 0.75rem 1.25rem;
+  min-height: 44px;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-button);
+  cursor: pointer;
+}
+.btn-danger-outline:hover {
+  background: var(--surface-container-high);
+}
+
+/* Variant Diff Inspector (Section 04) */
+.variant-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.variant-diff-box {
+  background: var(--surface-container-low);
+  border-top: 2px solid transparent;
+  border-image: var(--ms-gradient-h) 1 0 0 0;
+  border-bottom: var(--hairline);
+  padding: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.diff-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+.diff-col {
+  border-top: var(--hairline-soft);
+  padding-top: var(--space-sm);
+}
+.diff-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tertiary);
+  margin: 0 0 var(--space-xs);
+}
+.diff-col p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--on-surface-variant);
+}
+
+/* Multi-Ratio Center-Intersection Inspector (Section 05) */
+.ratio-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-2xl);
+  align-items: center;
+  margin-top: var(--space-xl);
+}
+.ratio-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 var(--space-lg);
+}
+.ratio-canvas-stage {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ratio-canvas-stage svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
+.ratio-readout {
+  width: 100%;
+  margin-top: var(--space-md);
+  border-top: var(--hairline-soft);
+  padding-top: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--tertiary);
+}
+
+/* Council Approval Gate (Section 06) */
+.approval-gate {
+  margin-top: var(--space-3xl);
+  background: var(--surface-container-low);
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-image: var(--ms-gradient-h) 1 0 1 0;
+  box-shadow: 0 0 36px rgba(165, 89, 241, 0.12);
+  padding: var(--space-2xl) var(--space-xl);
+}
+.gate-checklist {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-xl) 0;
+  max-width: 68ch;
+  margin-inline: auto;
+}
+.gate-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  border-top: var(--hairline-soft);
+  padding: var(--space-md) 0;
+  cursor: pointer;
+}
+.gate-check-item input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--tertiary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.gate-check-title {
+  display: block;
+  color: var(--on-surface);
+  font-weight: 500;
+}
+.gate-check-desc {
+  display: block;
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+.gate-input-group {
+  max-width: 68ch;
+  margin: 0 auto var(--space-lg);
+}
+.gate-input-label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--tertiary);
+  margin-bottom: var(--space-xs);
+}
+.gate-textarea {
+  width: 100%;
+  min-height: 84px;
+  background: var(--background);
+  color: var(--on-surface);
+  border: none;
+  border-bottom: var(--hairline-champagne);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.95rem;
+  resize: vertical;
+}
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.gate-status-banner {
+  max-width: 68ch;
+  margin: var(--space-lg) auto 0;
+  padding: var(--space-md) var(--space-lg);
+  border: var(--hairline);
+  background: var(--background);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--on-surface-variant);
+}
+.gate-status-banner.is-approved {
+  border-color: var(--positive);
+  color: var(--positive);
+}
+.gate-status-banner.is-revision {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.sources-footer {
+  margin-top: var(--space-3xl);
+  border-top: var(--hairline);
+  padding-top: var(--space-lg);
+  color: var(--secondary);
+  font-size: 0.85rem;
+}
+.sources-footer strong {
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tertiary);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+/* Collapsible details for Google Flow Asset Table */
+details.maison-details {
+  margin-top: var(--space-xl);
+  border-top: var(--hairline);
+  border-bottom: var(--hairline-soft);
+}
+details.maison-details summary {
+  padding: var(--space-md) 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--tertiary);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Approval Confirmation Modal (Bilingual VI / EN) */
+.approval-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 5, 14, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+}
+.approval-modal-backdrop.is-open {
+  display: flex;
+}
+.approval-modal {
+  width: 100%;
+  max-width: 540px;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline);
+  border-top: 2px solid transparent;
+  border-image: var(--ms-gradient-h) 1 0 0 0;
+  box-shadow: var(--ms-glow), 0 24px 60px rgba(0, 0, 0, 0.65);
+  padding: var(--space-xl);
+  position: relative;
+}
+.approval-modal-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.approval-modal-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--positive);
+  display: block;
+}
+.approval-modal-title {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0.15rem 0 0;
+}
+.approval-modal-body {
+  color: var(--on-surface-variant);
+  font-size: 0.94rem;
+  margin: 0 0 var(--space-md);
+}
+.approval-modal-meta {
+  border-top: var(--hairline-soft);
+  border-bottom: var(--hairline-soft);
+  padding: var(--space-sm) 0;
+  margin-bottom: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--on-surface);
+  display: grid;
+  gap: 0.3rem;
+}
+.approval-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 1220px) {
+  .dossier-header-inner { flex-wrap: wrap; }
+  .top-nav { flex-wrap: wrap; }
+}
+
+@media (max-width: 900px) {
+  .key-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .simulator-workbench,
+  .ratio-workbench,
+  .charts-grid,
+  .concept-grid,
+  .split-grid-2,
+  .diff-columns { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page-shell { padding: 0 var(--space-md) var(--space-2xl); }
+  .key-figures { grid-template-columns: 1fr; }
+  .avery-note { padding: var(--space-md); }
+  .avery-hero-byline { padding: 0.5rem 0.85rem 0.5rem 0.55rem; gap: var(--space-sm); }
+  .avery-portrait-hero { width: 48px; height: 48px; }
+  .avery-portrait-card { width: 54px; height: 54px; }
+  .approval-gate { padding: var(--space-xl) var(--space-md); }
+  .triad-row { grid-template-columns: 1fr; }
+  .top-nav { gap: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-progress-track" aria-hidden="true">
+  <div class="page-progress-fill" id="page-progress-fill"></div>
+</div>
+
+<div class="page-shell">
+
+  <!-- TOP DOSSIER HEADER -->
+  <header class="dossier-header">
+    <div class="dossier-header-inner">
+      <div class="brand-mark" data-i18n="brand_mark">MagicSwap × Skylink Lab // Hồ sơ Bước 1</div>
+      <nav class="top-nav" aria-label="Điều hướng hồ sơ" data-i18n-aria="nav_aria">
+        <a href="#sec-market" data-i18n="nav_1">01 Thị trường Mỹ</a>
+        <a href="#sec-insights" data-i18n="nav_2">02 Insight</a>
+        <a href="#sec-episode1" data-i18n="nav_3">03 Tập 1 (23s)</a>
+        <a href="#sec-variants" data-i18n="nav_4">04 Biến thể A/B</a>
+        <a href="#sec-ratios" data-i18n="nav_5">05 Đa tỷ lệ</a>
+        <a href="#sec-approval" data-i18n="nav_6">06 Cổng duyệt</a>
+      </nav>
+      <div class="header-right">
+        <div id="top-gate-pill" class="gate-pill" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="top-gate-text">Chờ duyệt · Render đang khóa</span>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Chuyển ngôn ngữ" data-i18n-aria="lang_switch_aria">
+          <button type="button" class="lang-btn is-active" id="lang-btn-vi" onclick="setLanguage('vi')" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" id="lang-btn-en" onclick="setLanguage('en')" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO / AVERY OPENING PITCH -->
+  <section class="masthead">
+    <div class="masthead-kicker" data-i18n="hero_kicker">Bàn giao Tiền sản xuất · Thị trường Mỹ · Năm 2026</div>
+    <h1 class="display-title" data-i18n-html="hero_title">Không bán ảo ảnh. Chỉ bán khoảnh khắc bạn nhận ra <em>chính mình</em>.</h1>
+    <div class="avery-hero-byline">
+      <span class="avery-portrait-ring">
+        <img src="./assets/avery-portrait.png" alt="Avery — Art Director &amp; Stylist" class="avery-portrait-img avery-portrait-hero" width="58" height="58">
+      </span>
+      <div class="title-subline" data-i18n="hero_subline">Điều phối &amp; Trình bày: Avery — Art Director &amp; Stylist · Trình Hội đồng Skylink Lab</div>
+    </div>
+    <p class="lede" data-i18n="hero_lede">Hồ sơ đối chiếu 4 đối thủ tại Mỹ (CapCut, Canva, Picsart, Remini), chốt kịch bản 4 Hồi 23 giây cho Tập 1 (Emma – Avery – Lucas) và khóa ma trận đa tỷ lệ không nền mờ trước khi tiêu tốn bất kỳ khung hình render nào.</p>
+
+    <div class="avery-note">
+      <div class="avery-note-top">
+        <span class="avery-portrait-ring">
+          <img src="./assets/avery-portrait.png" alt="Chân dung Avery" data-i18n-alt="avery_portrait_alt" class="avery-portrait-img avery-portrait-card" width="68" height="68">
+        </span>
+        <div class="avery-note-top-meta">
+          <div class="avery-note-head">
+            <span class="avery-badge" data-i18n="hero_avery_badge">Lời mở đầu trực tiếp từ Avery</span>
+            <span class="avery-signature">Cuff: Satin Gradient // Signet Ring: Index</span>
+          </div>
+        </div>
+      </div>
+      <p data-i18n-html="hero_avery_p1">Thưa Hội đồng Skylink Lab, tôi là <strong>Avery</strong>. Nguyên tắc làm việc của tôi rất gọn: trước khi đốt ngân sách GPU cho Google Flow hay chạy hàng loạt tiến trình Remotion, mọi luận điểm thị trường và từng frame hình học phải đứng vững trên giấy.</p>
+      <p data-i18n-html="hero_avery_p2">Trên tay Hội đồng là bản bàn giao Bước 1 đầy đủ. Nếu các số liệu đối thủ, cơ chế khóa pixel trên tấm ảnh phòng ngủ của Emma và chuẩn cắt đa tỷ lệ thuyết phục được mọi người — hãy nhấn <strong>ACCEPT</strong> ở cuối trang. Chưa bấm ACCEPT, hệ thống render vẫn khóa ở mức 0 đồng lãng phí.</p>
+    </div>
+
+    <div class="key-figures">
+      <div class="figure-item">
+        <div class="figure-label" data-i18n="fig1_label">Đối thủ Nghiên cứu</div>
+        <div class="figure-value" data-i18n="fig1_val">4 Apps</div>
+        <div class="figure-caption">CapCut · Canva · Picsart · Remini</div>
+      </div>
+      <div class="figure-item">
+        <div class="figure-label" data-i18n="fig2_label">Master Tập 1</div>
+        <div class="figure-value">23.0s</div>
+        <div class="figure-caption" data-i18n="fig2_cap">690 frames @ 30 FPS · 4 Hồi</div>
+      </div>
+      <div class="figure-item">
+        <div class="figure-label" data-i18n="fig3_label">Điểm neo Hồi 3</div>
+        <div class="figure-value" data-i18n="fig3_val">1 Ảnh gốc</div>
+        <div class="figure-caption" data-i18n="fig3_cap">Khóa 100% dáng thật &amp; mặt cau có</div>
+      </div>
+      <div class="figure-item">
+        <div class="figure-label" data-i18n="fig4_label">Chuẩn Đa tỷ lệ</div>
+        <div class="figure-value">9:16 · 4:5 · 1:1</div>
+        <div class="figure-caption" data-i18n="fig4_cap">Cắt tràn viền, 0% nền mờ hai bên</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01: MARKET & 4 COMPETITORS -->
+  <section id="sec-market" class="story-section">
+    <div class="section-opener">
+      <div class="section-index" data-i18n="s1_index">01 · Phân tích Thị trường Mỹ</div>
+      <h2 class="section-title" data-i18n="s1_title">Họ thắng bằng cảm xúc 3 giây đầu — nhưng bỏ quên một khoảng trống đắt giá</h2>
+      <p class="section-subline" data-i18n="s1_subline">Quan sát thực địa từ Meta Ads Library, đánh giá App Store / Google Play và chiến lược sản phẩm của 4 đối thủ lớn nhất trước mặt MagicSwap.</p>
+    </div>
+
+    <div class="avery-cue">
+      <div class="avery-cue-head">
+        <span class="avery-portrait-ring">
+          <img src="./assets/avery-portrait.png" alt="Avatar Avery" data-i18n-alt="avery_avatar_alt" class="avery-portrait-img avery-portrait-sm" width="36" height="36">
+        </span>
+        <strong data-i18n="s1_cue_label">Góc nhìn của Avery</strong>
+      </div>
+      <span data-i18n="s1_cue_text">“Đừng đoán mò cảm giác của người dùng Mỹ nữa — hãy nhìn thẳng vào Store reviews của chính chúng ta và cách 4 gã khổng lồ kia đang mua traffic trên Meta và TikTok.”</span>
+    </div>
+
+    <div class="split-grid-2">
+      <div class="hairline-panel">
+        <div class="hairline-panel-header">
+          <span class="panel-kicker">MagicSwap · iOS App Store (US)</span>
+          <span class="panel-stat is-good" data-i18n="s1_ios_stat">~4.4 ★ (150+ đánh giá)</span>
+        </div>
+        <h3 data-i18n="s1_ios_h3">Nền tảng Superapp đang định hình</h3>
+        <ul>
+          <li data-i18n="s1_ios_li1">Phiên bản 2.0.23 đã mở khóa onboarding cho phép thử AI edit đầu tiên trước khi đăng ký tài khoản.</li>
+          <li data-i18n="s1_ios_li2">Tích hợp đồng thời nhóm tính năng: AI video trend, photo animator, virtual try-on, hairstyle changer, object remover, photo restore, digicam / Y2K.</li>
+          <li data-i18n="s1_ios_li3">Dư địa lớn để chứng minh chất lượng ảnh/video liền mạch thay vì bị xem là app ghép mặt giải trí ngắn hạn.</li>
+        </ul>
+      </div>
+      <div class="hairline-panel">
+        <div class="hairline-panel-header">
+          <span class="panel-kicker">MagicSwap · Google Play Store</span>
+          <span class="panel-stat is-warn">2.5 ★ – 2.9 ★ (300+ reviews)</span>
+        </div>
+        <h3 data-i18n="s1_and_h3">Hai nỗi đau cần giải quyết bằng Creative &amp; UX</h3>
+        <ul>
+          <li data-i18n="s1_and_li1">Từng vượt 50.000 lượt tải nhưng điểm Android phản ánh độ trễ xử lý, lỗi trải nghiệm và paywall xuất hiện quá sớm trước khi người dùng thấy giá trị (Time-to-Value).</li>
+          <li data-i18n="s1_and_li2">Khi mở rộng từ FaceSwap sang Superapp, nếu video quảng cáo không chứng minh được da thật và tóc thật, người dùng Mỹ mặc định nghi ngờ lỗi “mặt sáp / tượng nhựa”.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4 Competitors Table -->
+    <div class="table-wrap">
+      <table class="maison-table">
+        <thead>
+          <tr>
+            <th data-i18n="t1_th1">Đối thủ &amp; Vai trò</th>
+            <th data-i18n="t1_th2">Độ phủ Nền tảng &amp; Tệp Cốt lõi</th>
+            <th data-i18n="t1_th3">Định dạng Creative &amp; Hook (0–3s đầu)</th>
+            <th data-i18n="t1_th4">Kỹ thuật Dựng &amp; Điểm nghẽn Thị trường</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-primary">
+              CapCut (ByteDance)
+              <span class="mono-note">Video &amp; Timeline Superapp</span>
+            </td>
+            <td data-i18n-html="t1_c1_p">
+              Đa nền tảng (Mobile, Desktop nặng, Web, tích hợp sâu TikTok Ads Manager).
+              <span class="mono-note">60% Creators / Sellers · 40% Phổ thông</span>
+            </td>
+            <td data-i18n="t1_c1_f">
+              UGC Creator chia sẻ mẹo edit nhanh; 1-Tap Screen Recording chạy thanh quét biến hình. Hook đánh vào tốc độ (“Stop spending 2 hours editing…”) &amp; bắt trend (2016 vs 2026).
+            </td>
+            <td data-i18n-html="t1_c1_g">
+              Nhịp cắt 0.8–1.2s/shot khớp beat mạnh; Dynamic Caption tối ưu tắt tiếng. <strong>Điểm nghẽn:</strong> Bản Desktop nặng, khóa dần tính năng Pro, vẫn bắt dựng timeline thủ công và thiếu batch rendering theo dữ liệu.
+            </td>
+          </tr>
+          <tr>
+            <td class="cell-primary">
+              Canva
+              <span class="mono-note">Creative OS &amp; Prosumer Expansion</span>
+            </td>
+            <td data-i18n-html="t1_c2_p">
+              265M MAU: ~234M Free (phòng thủ/phủ sóng), ~31M trả phí (~87.5% ARR), Enterprise 25+ ghế (~$500M ARR).
+              <span class="mono-note">Thâu tóm MagicBrief, Affinity, Cavalry, Leonardo.ai</span>
+            </td>
+            <td data-i18n="t1_c2_f">
+              Tách từng use-case thành campaign riêng trên Meta (1,633 active ads; median 27 ngày = 1.6× ngành). Dẫn đầu bằng Text Overlay (67/88 ads), Screen Recording (25), App Mockup (15) &amp; Hook Relatability (36).
+            </td>
+            <td data-i18n-html="t1_c2_g">
+              Dựng video ad bằng timeline kéo-thả, chữ “supers” 3–5 từ, AI voiceover, Canva Grow. <strong>Điểm nghẽn:</strong> Mạnh cho marketing OS nhưng không giải quyết bài toán giữ đồng nhất một nhân vật từ ảnh selfie sang chuỗi video biến hình di động 1 chạm.
+            </td>
+          </tr>
+          <tr>
+            <td class="cell-primary">
+              Picsart
+              <span class="mono-note">Photo/Video &amp; Open API Ecosystem</span>
+            </td>
+            <td data-i18n-html="t1_c3_p">
+              Mobile, Web Editor, Desktop và đặc biệt mạnh hệ sinh thái API / SDK nhúng cho doanh nghiệp.
+              <span class="mono-note">55% Creators / SMB · 45% Phổ thông</span>
+            </td>
+            <td data-i18n="t1_c3_f">
+              Split-screen Before/After tốc độ cao; UGC quay tay tự nhiên kết hợp AI Avatar talking-head. Hook hỏi thẳng nỗi đau (“Ruined a good photo with bad background?”) + 1-tap AI Replace.
+            </td>
+            <td data-i18n-html="t1_c3_g">
+              Cố tình thêm film grain &amp; shaky cam để tránh cảm giác “quảng cáo AI giả trân”; phụ đề trắng viền đen bản địa TikTok. <strong>Điểm nghẽn:</strong> Giao diện ôm đồm rối rắm, chuyển động AI video kém mượt.
+            </td>
+          </tr>
+          <tr class="row-highlight">
+            <td class="cell-primary">
+              Remini
+              <span class="mono-note">Direct Feature &amp; US Benchmark</span>
+            </td>
+            <td data-i18n-html="t1_c4_p">
+              Thuần Mobile (Mobile-first) &amp; Web nhẹ. Tương đồng trực tiếp cấu trúc tính năng với MagicSwap tại Mỹ.
+              <span class="mono-note">80% Phổ thông US · 20% Creators</span>
+            </td>
+            <td data-i18n="t1_c4_f">
+              Real-time Wipe Slider kéo trực tiếp trên ảnh chân dung mờ; Emotional Reaction UGC cận cảnh phản ứng vỡ òa. Hook đánh vào tiếc nuối (“Don’t delete that blurry photo…”) hoặc tò mò.
+            </td>
+            <td data-i18n-html="t1_c4_g">
+              Tối giản tuyệt đối để dồn mắt vào lỗ chân lông, sợi tóc; âm thanh *whoosh* + nhạc đẩy cao trào giây thứ 4. <strong>Điểm nghẽn:</strong> Chỉ dừng ở 1 khung ảnh tĩnh hoặc clip ngắn 3s, thiếu năng lực dựng chuỗi video kể chuyện.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Data Visualizations -->
+    <div class="charts-grid">
+      <!-- Chart 1: Canva 88 Meta Ads Anatomy -->
+      <figure class="chart-figure">
+        <div class="chart-title" data-i18n="ch1_title">Giải phẫu 88 Quảng cáo Meta Thắng của Canva</div>
+        <div class="chart-meta" data-i18n="ch1_meta">Nguồn: Ad Swipe File (1,633 active ads · Median 27 ngày)</div>
+        <div class="chart-svg-box">
+          <svg viewBox="0 0 460 250" aria-label="Biểu đồ phân bố định dạng và hook trong 88 quảng cáo Meta của Canva" data-i18n-aria="ch1_aria">
+            <defs>
+              <linearGradient id="msBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#A559F1"/>
+                <stop offset="45%" stop-color="#F03FB4"/>
+                <stop offset="80%" stop-color="#FB4760"/>
+                <stop offset="100%" stop-color="#FE5F3F"/>
+              </linearGradient>
+            </defs>
+            <!-- Horizontal gridlines -->
+            <line x1="150" y1="20" x2="430" y2="20" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="150" y1="138" x2="430" y2="138" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="150" y1="230" x2="430" y2="230" stroke="var(--outline)" stroke-width="1"/>
+
+            <!-- Section label: Visual Formats -->
+            <text x="8" y="34" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10" data-i18n="ch1_sec1">ĐỊNH DẠNG (VISUAL)</text>
+            <text x="142" y="56" text-anchor="end" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Text Overlay</text>
+            <rect x="150" y="45" width="214" height="13" fill="url(#msBarGrad)"/>
+            <text x="372" y="56" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="11">67 / 88</text>
+
+            <text x="142" y="80" text-anchor="end" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Screen Recording</text>
+            <rect x="150" y="69" width="80" height="13" fill="var(--data-2)"/>
+            <text x="238" y="80" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="11">25</text>
+
+            <text x="142" y="104" text-anchor="end" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">App Mockup</text>
+            <rect x="150" y="93" width="48" height="13" fill="var(--data-context)"/>
+            <text x="206" y="104" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">15</text>
+
+            <text x="142" y="126" text-anchor="end" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Graphic / UI Mockup</text>
+            <rect x="150" y="115" width="54" height="13" fill="var(--data-context)"/>
+            <text x="212" y="126" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">9 + 8</text>
+
+            <!-- Section label: Top Hooks -->
+            <text x="8" y="156" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10" data-i18n="ch1_sec2">HOOK MỞ ĐẦU (0–3S)</text>
+            <text x="142" y="178" text-anchor="end" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" data-i18n="ch1_h1">Relatability (Đồng cảm)</text>
+            <rect x="150" y="167" width="115" height="13" fill="url(#msBarGrad)"/>
+            <text x="273" y="178" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="11">36 / 88</text>
+
+            <text x="142" y="201" text-anchor="end" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" data-i18n="ch1_h2">Question (Câu hỏi)</text>
+            <rect x="150" y="190" width="58" height="13" fill="var(--data-3)"/>
+            <text x="216" y="201" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="11">18</text>
+
+            <text x="142" y="224" text-anchor="end" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" data-i18n="ch1_h3">Curiosity (Tò mò)</text>
+            <rect x="150" y="213" width="29" height="13" fill="var(--data-4)"/>
+            <text x="187" y="224" fill="var(--data-4)" font-family="JetBrains Mono, monospace" font-size="11">9</text>
+          </svg>
+        </div>
+        <figcaption class="chart-caption">
+          <span class="cap-label" data-i18n="ch1_cap_label">Kết luận cho MagicSwap</span>
+          <span data-i18n="ch1_cap_text">Quảng cáo UI kết hợp Hook Đồng cảm (Relatability) và Ghi màn hình 1-chạm là công thức thắng áp đảo trên Feed Mỹ — chính là xương sống của Hồi 1 và Hồi 3 trong Tập 1.</span>
+        </figcaption>
+      </figure>
+
+      <!-- Chart 2: Strategic Blue Ocean Positioning -->
+      <figure class="chart-figure">
+        <div class="chart-title" data-i18n="ch2_title">Bản đồ Khoảng trống Thị trường Mỹ</div>
+        <div class="chart-meta" data-i18n="ch2_meta">Tốc độ 1-Chạm (Time-to-Value) vs. Kể chuyện Đa cảnh</div>
+        <div class="chart-svg-box">
+          <svg viewBox="0 0 460 250" aria-label="Bản đồ định vị MagicSwap so với CapCut, Canva, Picsart và Remini" data-i18n-aria="ch2_aria">
+            <!-- Axes -->
+            <line x1="56" y1="20" x2="56" y2="215" stroke="var(--outline)" stroke-width="1"/>
+            <line x1="56" y1="215" x2="435" y2="215" stroke="var(--outline)" stroke-width="1"/>
+            <!-- Mid quadrant dividers -->
+            <line x1="245" y1="20" x2="245" y2="215" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="56" y1="118" x2="435" y2="118" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Blue Ocean Zone (Top-Right) -->
+            <rect x="246" y="21" width="188" height="96" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="1"/>
+            <text x="340" y="39" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="9" data-i18n="ch2_zone">ĐẠI DƯƠNG XANH MAGICSWAP</text>
+
+            <!-- Competitors -->
+            <!-- Remini: High 1-tap, Low multi-scene -->
+            <rect x="115" y="54" width="8" height="8" fill="var(--data-4)"/>
+            <text x="129" y="62" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" data-i18n="ch2_remini">Remini (1 khung tĩnh)</text>
+
+            <!-- Picsart: Mid 1-tap, Mid-low video motion -->
+            <rect x="172" y="136" width="8" height="8" fill="var(--data-context)"/>
+            <text x="186" y="144" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Picsart</text>
+
+            <!-- Canva: High creative OS, slower mobile personal story -->
+            <rect x="268" y="156" width="8" height="8" fill="var(--data-3)"/>
+            <text x="282" y="164" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Canva (ProSuite OS)</text>
+
+            <!-- CapCut: High storytelling, high manual effort -->
+            <rect x="330" y="182" width="8" height="8" fill="var(--data-2)"/>
+            <text x="344" y="190" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" data-i18n="ch2_capcut">CapCut (Dựng tay)</text>
+
+            <!-- MagicSwap Target -->
+            <circle cx="340" cy="74" r="7" fill="none" stroke="var(--data-1)" stroke-width="1.5"/>
+            <rect x="337" y="71" width="6" height="6" fill="var(--data-1)"/>
+            <text x="340" y="96" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="500">MagicSwap Target</text>
+            <text x="340" y="109" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="9" data-i18n="ch2_target">1 Ảnh -&gt; Video Nhất quán</text>
+
+            <!-- Axis labels -->
+            <text x="245" y="236" text-anchor="middle" fill="var(--secondary)" font-family="JetBrains Mono, monospace" font-size="10" data-i18n="ch2_xaxis">NĂNG LỰC KỂ CHUYỆN ĐA CẢNH &amp; NHẤT QUÁN NHÂN VẬT →</text>
+            <text x="20" y="118" text-anchor="middle" transform="rotate(-90 20 118)" fill="var(--secondary)" font-family="JetBrains Mono, monospace" font-size="10" data-i18n="ch2_yaxis">TỐC ĐỘ 1-CHẠM (TIME-TO-VALUE) →</text>
+          </svg>
+        </div>
+        <figcaption class="chart-caption">
+          <span class="cap-label">So What?</span>
+          <span data-i18n="ch2_cap_text">Cả 4 đối thủ đều giấu sự phức tạp của AI để bán cảm xúc tức thì trong 3 giây đầu, nhưng chưa ai nối liền mạch “1 ảnh tĩnh giữ vóc dáng thật” thành “chuỗi video biến hình có cốt truyện” cho người dùng bán chuyên.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 02: INSIGHTS, 2 CONCEPTS & WORKFLOW -->
+  <section id="sec-insights" class="story-section">
+    <div class="section-opener">
+      <div class="section-index" data-i18n="s2_index">02 · Insight, Ý tưởng Mới &amp; Hệ thống Scale</div>
+      <h2 class="section-title" data-i18n="s2_title">Chứng minh da thật và dáng thật ngay giây thứ ba — rồi biến một ảnh tĩnh thành câu chuyện</h2>
+      <p class="section-subline" data-i18n="s2_subline">Hai khoảng trống thị trường được chuyển hóa thành hai concept quảng cáo mới gắn chặt với định vị Superapp: Photo Edit + Video Edit + AI Gen.</p>
+    </div>
+
+    <div class="split-grid-2">
+      <div class="hairline-panel">
+        <div class="panel-kicker" data-i18n="s2_g1_k">Khoảng trống 01 · Tín nhiệm thị giác</div>
+        <h3 data-i18n="s2_g1_h3">Triệt tiêu nỗi sợ “Mặt sáp / Filter bóp dáng”</h3>
+        <p data-i18n="s2_g1_p">Người dùng Mỹ đang bội thực quảng cáo AI bóng bẩy nhưng giả tạo (ad fatigue). Các creative đạt Hook Rate cao nhất dùng ánh sáng phòng ngủ đời thường kết hợp thanh gạt thời gian thực để chứng minh AI giữ nguyên lỗ chân lông, sợi tóc và đường cong thật ngay từ giây đầu.</p>
+      </div>
+      <div class="hairline-panel">
+        <div class="panel-kicker" data-i18n="s2_g2_k">Khoảng trống 02 · Đại dương xanh Prosumer</div>
+        <h3 data-i18n="s2_g2_h3">Cầu nối “1 Ảnh tĩnh → Chuỗi Video Kể chuyện”</h3>
+        <p data-i18n="s2_g2_p">Remini hay Meitu dừng ở ảnh tĩnh; CapCut bắt dựng timeline thủ công. Nhóm Micro-Creators, Affiliate TikTok Shop và Prosumers cần giữ cố định nhân vật (Character Consistency) từ khâu sửa ảnh/thử đồ đến khi xuất thành Reel chuyển cảnh theo nhạc chỉ bằng vài cú chạm.</p>
+      </div>
+    </div>
+
+    <div class="concept-grid">
+      <article class="concept-card">
+        <div class="panel-kicker" data-i18n="s2_c1_k">Ý tưởng Creative 01 · Visual Comedy Gag</div>
+        <h3>“The Paywall &amp; Plastic-Face Slap”</h3>
+        <p data-i18n="s2_c1_p">Lấy cảm hứng từ thủ pháp hài thị giác châm biếm trực diện nỗi ức chế của người dùng khi tải nhầm app AI đòi tiền sớm và bóp méo mặt.</p>
+        <div class="concept-triad">
+          <div class="triad-row">
+            <span class="triad-key">Insight</span>
+            <span data-i18n="s2_c1_t1">Tải app miễn phí để thử váy đi tiệc nhưng vừa chạm đã bị chặn bởi paywall và trả về khuôn mặt tượng sáp cứng đơ.</span>
+          </div>
+          <div class="triad-row">
+            <span class="triad-key" data-i18n="triad_opp">Cơ hội</span>
+            <span data-i18n="s2_c1_t2">Cú sốc hài hước (bàn tay mặc vest thò ra từ màn hình đòi tiền) chặn đứng hành vi lướt qua trong 2 giây đầu.</span>
+          </div>
+          <div class="triad-row">
+            <span class="triad-key">Superapp</span>
+            <span data-i18n-html="s2_c1_t3"><strong>Photo Edit</strong> cân sáng da thật → <strong>AI Gen</strong> thử 3 váy lễ hội → <strong>Video Edit</strong> xuất Outfit Check Reel khớp beat nhạc.</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="concept-card">
+        <div class="panel-kicker" data-i18n="s2_c2_k">Ý tưởng Creative 02 · Utility Retention</div>
+        <h3>“One Bad Party Photo → Full Holiday Recap”</h3>
+        <p data-i18n="s2_c2_p">Biến MagicSwap từ đồ chơi giải trí một lần thành công cụ lưu giữ ký ức lễ hội thực dụng cho mùa tổng kết cuối năm.</p>
+        <div class="concept-triad">
+          <div class="triad-row">
+            <span class="triad-key">Insight</span>
+            <span data-i18n="s2_c2_t1">Muốn đăng Photo/Video Dump hậu tiệc nhưng chỉ có duy nhất 1 tấm ảnh chụp vội bị mờ, thiếu sáng và dính người lạ phía sau.</span>
+          </div>
+          <div class="triad-row">
+            <span class="triad-key" data-i18n="triad_opp">Cơ hội</span>
+            <span data-i18n="s2_c2_t2">Đánh trúng nhu cầu thực tế, tăng tỷ lệ giữ chân (Retention) và chuyển đổi gói trả phí (CVR) thay vì cài rồi xóa.</span>
+          </div>
+          <div class="triad-row">
+            <span class="triad-key">Superapp</span>
+            <span data-i18n-html="s2_c2_t3"><strong>Photo Edit</strong> (Remove Object + Restore + AI Lighting) → <strong>AI Gen</strong> tạo chuyển động nâng ly → <strong>Video Edit</strong> xuất Recap 15s.</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Scale Workflow -->
+    <div class="avery-note" style="margin-top: var(--space-2xl);">
+      <div class="avery-note-top">
+        <span class="avery-portrait-ring">
+          <img src="./assets/avery-portrait.png" alt="Avatar Avery" data-i18n-alt="avery_avatar_alt" class="avery-portrait-img avery-portrait-sm" width="36" height="36">
+        </span>
+        <div class="avery-note-top-meta">
+          <div class="avery-note-head">
+            <span class="avery-badge" data-i18n="s2_scale_badge">Hệ thống Scale Production · Video-as-Code</span>
+            <span class="avery-signature">Google Flow + Remotion JSON + 4-Pass QA</span>
+          </div>
+        </div>
+      </div>
+      <p data-i18n-html="s2_scale_p1">Để sản xuất hàng loạt biến thể mà không vỡ chất lượng, toàn bộ quy trình tách làm hai làn độc lập: <strong>Google Flow</strong> chỉ render các tấm nền điện ảnh sạch (Clean Plates, không chữ, không đồ họa); <strong>Remotion</strong> đọc file cấu hình JSON (được chuẩn hóa bằng Zod schema) để điều khiển màn hình giả lập, mannequin 3D, phụ đề kinetic và Outro đa tỷ lệ.</p>
+      <p data-i18n="s2_scale_p2">Cơ chế tách lớp này cho phép đổi nhân vật (Variant 1) hoặc đổi Hook mở đầu (Variant 2) chỉ bằng việc thay biến trong JSON mà không phải dựng lại toàn bộ bộ khung code.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 03: EPISODE 1 DETAILED SCRIPT & INTERACTIVE SIMULATOR -->
+  <section id="sec-episode1" class="story-section">
+    <div class="section-opener">
+      <div class="section-index" data-i18n="s3_index">03 · Kịch bản Chi tiết Tập 1 (Master · 23.0s)</div>
+      <h2 class="section-title" data-i18n="s3_title">Một tấm ảnh phòng ngủ cau có. Bốn bộ đồ tiệc. Không một pixel nào bị bóp dáng.</h2>
+      <p class="section-subline" data-i18n="s3_subline">Vũ trụ 3 nhân vật (Emma – Avery – Lucas) gồm 4 Hồi (690 frames @ 30 FPS). Hội đồng hãy bấm chọn từng phân cảnh bên trái hoặc trực tiếp nhấn ACCEPT trên màn hình giả lập bên phải để kiểm tra cơ chế Pixel Lock.</p>
+    </div>
+
+    <div class="avery-cue">
+      <div class="avery-cue-head">
+        <span class="avery-portrait-ring">
+          <img src="./assets/avery-portrait.png" alt="Avatar Avery" data-i18n-alt="avery_avatar_alt" class="avery-portrait-img avery-portrait-sm" width="36" height="36">
+        </span>
+        <strong data-i18n="s3_cue_label">Chỉ đạo Nghệ thuật của Avery</strong>
+      </div>
+      <span data-i18n="s3_cue_text">“Ở Tập 1, chúng ta không cắt cảnh sang studio hào nhoáng. Chúng ta giữ nguyên căn phòng ngủ bừa bộn, dáng chống hai tay vào hông và khuôn mặt cau có của Emma trên tấm ảnh chụp thật. Chính sự đối lập giữa gương mặt cau có đó và 4 bộ cánh haute couture tôn đường cong thật sẽ chứng minh 100% độ trung thực của MagicSwap.”</span>
+    </div>
+
+    <div class="simulator-workbench">
+      <!-- Left: Interactive 4-Act Script Breakdown -->
+      <div>
+        <div class="act-tabs" role="tablist" aria-label="Phân cảnh Tập 1" data-i18n-aria="s3_tabs_aria">
+          <button type="button" class="act-btn is-active" onclick="selectBeat(0)" id="tab-beat-0" data-i18n="tab_b0">Hồi 1A · Hook</button>
+          <button type="button" class="act-btn" onclick="selectBeat(1)" id="tab-beat-1" data-i18n="tab_b1">Hồi 1B · Avery</button>
+          <button type="button" class="act-btn" onclick="selectBeat(2)" id="tab-beat-2" data-i18n="tab_b2">Hồi 2A · Chụp gốc</button>
+          <button type="button" class="act-btn" onclick="selectBeat(3)" id="tab-beat-3" data-i18n="tab_b3">Hồi 2B · Chạm Logo</button>
+          <button type="button" class="act-btn" onclick="selectBeat(4)" id="tab-beat-4" data-i18n="tab_b4">Hồi 3A · Mở HUD</button>
+          <button type="button" class="act-btn" onclick="selectBeat(5)" id="tab-beat-5" data-i18n="tab_b5">Hồi 3B · 4 Outfit</button>
+          <button type="button" class="act-btn" onclick="selectBeat(6)" id="tab-beat-6" data-i18n="tab_b6">Hồi 4A · Quán ăn</button>
+          <button type="button" class="act-btn" onclick="selectBeat(7)" id="tab-beat-7" data-i18n="tab_b7">Hồi 4B · Outro</button>
+        </div>
+
+        <div class="beat-detail-panel" id="beat-detail-panel">
+          <div class="beat-meta-row">
+            <span id="beat-time">0:00.0 – 0:02.0 (60 frames)</span>
+            <span id="beat-frames">FRAMES f0 – f60</span>
+          </div>
+          <h3 class="beat-title" id="beat-title">Phân cảnh 1A: The Doubt — Nỗi tự ti trên sàn phòng ngủ</h3>
+          <p id="beat-summary" style="color: var(--on-surface-variant); margin: 0;">Emma (23 tuổi, vóc dáng đầy đặn tự nhiên, mặt mộc, mặc hoodie xám oversize) ngồi bệt giữa sàn phòng ngủ vương vãi túi mua sắm, hóa đơn, quần áo nguyên mác và túi RETURN.</p>
+
+          <div class="beat-vo-quote" id="beat-vo-box">
+            <span id="beat-vo-speaker">Thoại (Emma VO)</span>
+            <div id="beat-vo-line">“Four holiday invites. Spent hundreds on a dress I'm too scared to wear…”</div>
+          </div>
+
+          <div class="beat-spec-list">
+            <div class="beat-spec-item">
+              <span class="beat-spec-label" data-i18n="s3_spec_action">Hành động &amp; Đạo diễn hình ảnh</span>
+              <span id="beat-action">Cầm chiếc váy đen cắt xẻ còn nguyên mác lên ướm thử rồi thở dài đặt xuống, nhìn thẳng ống kính vừa tò mò vừa tự ti.</span>
+            </div>
+            <div class="beat-spec-item">
+              <span class="beat-spec-label">Google Flow (Clean Plate)</span>
+              <span id="beat-flow">flow_ep1_01_emma_hook.mp4 (2.5s, 60fps, quay 35mm handheld tự nhiên, không chữ, không đồ họa).</span>
+            </div>
+            <div class="beat-spec-item">
+              <span class="beat-spec-label">Remotion &amp; Sound Design</span>
+              <span id="beat-remotion">Subtitles đồng bộ Safe Zone; SFX túi giấy sột soạt, tiếng thở dài, đồng hồ tích tắc.</span>
+            </div>
+          </div>
+
+          <!-- Sub-selector shown especially for Act 3B (4 outfits) -->
+          <div id="act3-outfit-controls" style="display: none; margin-top: var(--space-md); border-top: var(--hairline-soft); padding-top: var(--space-md);">
+            <div class="panel-kicker" style="margin-bottom: var(--space-xs);" data-i18n="s3_outfit_kicker">Chọn nhanh 1 trong 4 bộ trang phục Hồi 3B (75 frames / bộ)</div>
+            <div class="outfit-selector">
+              <button type="button" class="outfit-chip is-active" onclick="selectOutfit(0)" id="outfit-btn-0">01 · Deep Red Allure (f306–f381)</button>
+              <button type="button" class="outfit-chip" onclick="selectOutfit(1)" id="outfit-btn-1">02 · Crimson Tweed (f381–f456)</button>
+              <button type="button" class="outfit-chip" onclick="selectOutfit(2)" id="outfit-btn-2">03 · Polka Dot Rebel (f456–f531)</button>
+              <button type="button" class="outfit-chip" onclick="selectOutfit(3)" id="outfit-btn-3">04 · G7X Flash Sequin (f531–f606)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Transparent Holographic Simulator Preview -->
+      <div class="holo-stage-wrap">
+        <div class="holo-stage-caption">
+          <span data-i18n="s3_holo_caption">Mô phỏng Màn hình Giả lập Trong suốt</span>
+          <span id="holo-hud-frame">f000 / f690</span>
+        </div>
+        <div class="holo-progress-track" aria-hidden="true">
+          <div class="holo-progress-fill" id="holo-progress-fill"></div>
+        </div>
+
+        <div class="holo-viewport" id="holo-viewport">
+          <div class="holo-backdrop-label">
+            <span id="holo-scene-tag">INT. PHÒNG NGỦ EMMA</span>
+            <span id="holo-pose-tag">ORIGINAL POSE: STANDBY</span>
+          </div>
+
+          <div class="holo-canvas-body">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.65rem; color: var(--tertiary);">
+              <span id="holo-app-label">MAGICSWAP // HOLOGRAPHIC HUD</span>
+              <span id="holo-outfit-counter">OUTFIT: 00/04</span>
+            </div>
+
+            <!-- Transparent Holographic Panel -->
+            <div class="holo-hud-panel">
+              <div class="holo-scanline" id="holo-scanline"></div>
+
+              <!-- 3D Rotating Line-Art Mannequin -->
+              <div class="mannequin-box">
+                <svg viewBox="0 0 80 140" aria-hidden="true">
+                  <!-- Wireframe 3D turntable rings -->
+                  <ellipse cx="40" cy="126" rx="28" ry="6" fill="none" stroke="var(--holo-border)" stroke-width="1"/>
+                  <ellipse cx="40" cy="24" rx="18" ry="4" fill="none" stroke="var(--holo-border)" stroke-width="0.7" stroke-dasharray="2 2"/>
+                  <!-- Rotating silhouette wireframe group -->
+                  <g id="mannequin-wireframe" stroke="var(--holo-scan)" stroke-width="1" fill="none">
+                    <circle cx="40" cy="20" r="8"/>
+                    <path d="M26 36 Q40 31 54 36 L50 64 Q40 68 30 64 Z"/>
+                    <path d="M30 64 Q22 86 24 118 L56 118 Q58 86 50 64"/>
+                    <line x1="40" y1="28" x2="40" y2="118" stroke-dasharray="2 2" stroke="var(--tertiary)"/>
+                    <ellipse cx="40" cy="52" rx="11" ry="3.5" stroke="var(--holo-border)"/>
+                    <ellipse cx="40" cy="78" rx="14" ry="4" stroke="var(--holo-border)"/>
+                  </g>
+                </svg>
+                <div class="mannequin-tag" id="mannequin-label">3D LINE-ART · 360°</div>
+              </div>
+
+              <!-- Emma Snapshot Frame (Locked Bedroom + Hands on Hips + Frowning Face) -->
+              <div class="snapshot-frame">
+                <svg viewBox="0 0 180 190" aria-label="Khung ảnh gốc emma_bedroom_snapshot.png" data-i18n-aria="s3_snap_aria">
+                  <!-- Messy Bedroom Background (always 100% locked in Act 2-3) -->
+                  <rect x="2" y="2" width="176" height="186" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <!-- Bed headboard & fairy window hint -->
+                  <rect x="14" y="18" width="52" height="62" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="14" y1="48" x2="66" y2="48" stroke="var(--outline-variant)" stroke-width="0.8"/>
+                  <rect x="118" y="112" width="46" height="62" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <!-- Shopping bags + RETURN tag on floor -->
+                  <path d="M16 150 L44 150 L48 182 L12 182 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1"/>
+                  <text x="30" y="170" text-anchor="middle" fill="var(--secondary)" font-family="JetBrains Mono, monospace" font-size="6.5">RETURN</text>
+
+                  <!-- Character Figure: Emma's Real Mid-Size Silhouette, Hands-on-Hips, Frowning Face -->
+                  <g id="emma-figure">
+                    <!-- Hair messy bun + head -->
+                    <circle cx="90" cy="25" r="7" fill="var(--surface-container-high)" stroke="var(--on-surface-variant)" stroke-width="1"/>
+                    <ellipse cx="90" cy="40" rx="13" ry="15" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.2"/>
+                    <!-- Frowning eyebrows & mouth (LOCKED expression) -->
+                    <line x1="82" y1="35" x2="88" y2="37" stroke="var(--on-surface)" stroke-width="1.2"/>
+                    <line x1="98" y1="35" x2="92" y2="37" stroke="var(--on-surface)" stroke-width="1.2"/>
+                    <circle cx="85" cy="40" r="1.1" fill="var(--on-surface)"/>
+                    <circle cx="95" cy="40" r="1.1" fill="var(--on-surface)"/>
+                    <path d="M85 48 Q90 45 95 48" fill="none" stroke="var(--on-surface)" stroke-width="1.2"/>
+
+                    <!-- Hands on hips arms (LOCKED pose) -->
+                    <path d="M72 62 L56 88 L71 104" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+                    <path d="M108 62 L124 88 L109 104" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+
+                    <!-- Outfit Layer (swaps cleanly while silhouette & face stay locked) -->
+                    <path id="emma-outfit-torso" d="M71 58 Q90 54 109 58 L113 102 Q90 107 67 102 Z" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.2"/>
+                    <path id="emma-outfit-skirt" d="M67 102 Q90 107 113 102 L117 156 L63 156 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.2"/>
+                    <!-- Optional outfit accent lines -->
+                    <path id="emma-outfit-detail" d="M78 58 L90 76 L102 58" fill="none" stroke="var(--tertiary)" stroke-width="1.2"/>
+                    <!-- Legs -->
+                    <line x1="78" y1="156" x2="76" y2="184" stroke="var(--on-surface-variant)" stroke-width="3"/>
+                    <line x1="102" y1="156" x2="104" y2="184" stroke="var(--on-surface-variant)" stroke-width="3"/>
+                  </g>
+
+                  <!-- Diner scene overlay for Act 4 -->
+                  <g id="diner-overlay" opacity="0">
+                    <rect x="2" y="2" width="176" height="186" fill="var(--surface-container-low)"/>
+                    <rect x="22" y="130" width="136" height="8" fill="var(--tertiary)"/>
+                    <circle cx="58" cy="76" r="14" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.2"/>
+                    <path d="M53 80 Q58 85 63 80" fill="none" stroke="var(--positive)" stroke-width="1.4"/>
+                    <path d="M38 92 L78 92 L82 130 L34 130 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.3"/>
+                    <circle cx="124" cy="78" r="13" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="1.2"/>
+                    <path d="M106 94 L142 94 L144 130 L104 130 Z" fill="var(--data-3)" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+                    <text x="90" y="34" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="8" data-i18n="s3_diner_svg">QUÁN ĂN ẤM ÁP · EMMA &amp; LUCAS</text>
+                  </g>
+
+                  <!-- Outro End Card Overlay for Act 4B -->
+                  <g id="outro-overlay" opacity="0">
+                    <rect x="2" y="2" width="176" height="186" fill="var(--background)" opacity="0.92"/>
+                    <rect x="65" y="42" width="50" height="50" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+                    <text x="90" y="72" text-anchor="middle" fill="var(--tertiary)" font-family="Cormorant Garamond, serif" font-size="22">M</text>
+                    <text x="90" y="114" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">MagicSwap</text>
+                    <text x="90" y="129" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="6.5">AI PHOTO &amp; VIDEO GENERATOR</text>
+                    <rect x="30" y="144" width="56" height="18" fill="none" stroke="var(--on-surface)" stroke-width="1"/>
+                    <text x="58" y="156" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="6.5">APP STORE</text>
+                    <rect x="94" y="144" width="56" height="18" fill="none" stroke="var(--on-surface)" stroke-width="1"/>
+                    <text x="122" y="156" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="6.5">GOOGLE PLAY</text>
+                  </g>
+                </svg>
+
+                <div class="pixel-lock-strip">
+                  <div class="lock-tag" id="lock-bg" data-i18n="lock_bg">BG PHÒNG NGỦ: LOCK</div>
+                  <div class="lock-tag" id="lock-body" data-i18n="lock_body">VÓC DÁNG THẬT: 100%</div>
+                  <div class="lock-tag" id="lock-pose" data-i18n="lock_pose">CHỐNG HÔNG: LOCK</div>
+                  <div class="lock-tag" id="lock-face" data-i18n="lock_face">MẶT CAU CÓ: LOCK</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Holographic ACCEPT Trigger -->
+            <button type="button" class="holo-accept-btn" id="holo-accept-btn" onclick="triggerHoloSwap()">
+              ACCEPT — THỬ BỘ TIẾP THEO TRÊN ẢNH GỐC
+            </button>
+          </div>
+
+          <div class="holo-subtitle-bar" id="holo-subtitle-bar">
+            “Four holiday invites. Spent hundreds on a dress I'm too scared to wear…”
+          </div>
+        </div>
+
+        <div class="holo-controls-row">
+          <button type="button" class="btn-secondary" onclick="prevBeat()" data-i18n="btn_prev_beat">← Phân cảnh trước</button>
+          <button type="button" class="btn-secondary" onclick="nextBeat()" data-i18n="btn_next_beat">Phân cảnh tiếp →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Asset Order List -->
+    <details class="maison-details">
+      <summary>
+        <span data-i18n="s3_assets_summary">Danh mục Đặt hàng Tài nguyên Google Flow &amp; Image-to-Image (10 Assets Tập 1)</span>
+        <span data-i18n="s3_assets_toggle">Mở / Thu gọn ↓</span>
+      </summary>
+      <div class="table-wrap" style="margin-top: var(--space-sm);">
+        <table class="maison-table">
+          <thead>
+            <tr>
+              <th data-i18n="at_th1">STT</th>
+              <th data-i18n="at_th2">Tên File Asset</th>
+              <th data-i18n="at_th3">Loại</th>
+              <th data-i18n="at_th4">Phân đoạn</th>
+              <th data-i18n="at_th5">Quy chuẩn Khóa &amp; Sản xuất</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-primary">01</td>
+              <td><code>flow_ep1_01_emma_hook.mp4</code></td>
+              <td>Video 2.5s</td>
+              <td data-i18n="at_act1a">Hồi 1A</td>
+              <td data-i18n="at_r1">Emma hoodie xám ngồi giữa túi mua sắm &amp; túi RETURN, 35mm handheld.</td>
+            </tr>
+            <tr>
+              <td class="cell-primary">02</td>
+              <td><code>flow_ep1_02_avery_enter.mp4</code></td>
+              <td>Video 2.5s</td>
+              <td data-i18n="at_act1b">Hồi 1B</td>
+              <td data-i18n="at_r2">Avery blazer lụa satin gradient cam-hồng-tím + nhẫn bạc bước vào phòng ngủ.</td>
+            </tr>
+            <tr>
+              <td class="cell-primary">03</td>
+              <td><code>flow_ep1_03_bedroom_snap.mp4</code></td>
+              <td>Video 3.0s</td>
+              <td data-i18n="at_act2a">Hồi 2A</td>
+              <td data-i18n="at_r3">Emma đứng chống hông cau mày, Avery rút điện thoại chụp bất ngờ.</td>
+            </tr>
+            <tr class="row-highlight">
+              <td class="cell-primary">03B</td>
+              <td><code>emma_bedroom_snapshot.png</code></td>
+              <td data-i18n="at_t3b">Ảnh tĩnh gốc</td>
+              <td data-i18n="at_act3hud">Hồi 3 (HUD)</td>
+              <td data-i18n="at_r3b">Điểm neo duy nhất: góc chụp từ máy Avery — phòng ngủ, chống nạnh, mặt cau mày.</td>
+            </tr>
+            <tr>
+              <td class="cell-primary">04</td>
+              <td><code>flow_ep1_04_tap_logo.mp4</code></td>
+              <td>Video I2V 2.0s</td>
+              <td data-i18n="at_act2b">Hồi 2B</td>
+              <td data-i18n="at_r4">Cận bàn tay Avery (cổ tay blazer gradient + nhẫn bạc) nhấn logo MagicSwap.</td>
+            </tr>
+            <tr>
+              <td class="cell-primary">05</td>
+              <td><code>flow_ep1_05_observing_canvas.mp4</code></td>
+              <td>Video 12.0s</td>
+              <td data-i18n="at_act3bg">Hồi 3 (Nền)</td>
+              <td data-i18n="at_r5">Hai nhân vật đứng trong phòng ngủ nhìn về phía trước &amp; chạm tay không khí (không tự vẽ đồ họa).</td>
+            </tr>
+            <tr>
+              <td class="cell-primary">06–09</td>
+              <td><code>emma_swap_01.png … 04.png</code></td>
+              <td data-i18n="at_t69">4 Ảnh Swap</td>
+              <td data-i18n="at_act3hud">Hồi 3 (HUD)</td>
+              <td data-i18n="at_r69">Image-to-Image từ 03B: thay 4 bộ đồ, khóa chặt 100% nền, vóc dáng, dáng chống hông &amp; mặt cau có.</td>
+            </tr>
+            <tr>
+              <td class="cell-primary">10</td>
+              <td><code>flow_ep1_06_diner_lucas.mp4</code></td>
+              <td>Video 2.0s</td>
+              <td data-i18n="at_act4a">Hồi 4A</td>
+              <td data-i18n="at_r10">Emma mặc áo khoác da đen bước vào quán ăn nhỏ ấm áp gặp Lucas mặc sơ mi flannel.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- SECTION 04: VARIABLES & HYPOTHESIS MATRIX -->
+  <section id="sec-variants" class="story-section">
+    <div class="section-opener">
+      <div class="section-index" data-i18n="s4_index">04 · Biến thể Thử nghiệm Đơn biến (A/B Testing)</div>
+      <h2 class="section-title" data-i18n="s4_title">Mỗi biến thể chỉ đổi đúng một biến số độc lập — để dữ liệu trả lời thay cảm tính</h2>
+      <p class="section-subline" data-i18n="s4_subline">Tuân thủ nguyên tắc Single-Variable Testing trên kênh dọc 9:16 (1080 × 1920): đối chiếu Variant 1 và Variant 2 trực tiếp với bản Master Tập 1.</p>
+    </div>
+
+    <div class="variant-controls" role="group" aria-label="So sánh chi tiết biến thể" data-i18n-aria="s4_ctrl_aria">
+      <button type="button" class="act-btn is-active" onclick="selectVariant('master')" id="var-btn-master">Master (Baseline)</button>
+      <button type="button" class="act-btn" onclick="selectVariant('v1')" id="var-btn-v1">Variant 1 · variant1_male.json</button>
+      <button type="button" class="act-btn" onclick="selectVariant('v2')" id="var-btn-v2">Variant 2 · variant2_return_hook.json</button>
+    </div>
+
+    <div class="variant-diff-box" id="variant-diff-box">
+      <div class="beat-meta-row">
+        <span id="var-tag">BẢN CHUẨN // BASELINE TẬP 1</span>
+        <span id="var-placement">ĐỊNH DẠNG: 9:16 · 4:5 · 1:1 (~23s / 690f)</span>
+      </div>
+      <h3 class="beat-title" id="var-heading">Master — Emma – Avery – Lucas (Tệp Nữ US Mid-size/Curvy)</h3>
+      <div class="diff-columns">
+        <div class="diff-col">
+          <h4 data-i18n="s4_col1">Biến số thay đổi (Test Variable)</h4>
+          <p id="var-change">Bản chuẩn gốc thiết lập mức nền (Baseline) cho thông điệp tôn vinh vóc dáng thật trong trang phục tiệc lễ hội.</p>
+        </div>
+        <div class="diff-col">
+          <h4 data-i18n="s4_col2">Thành phần giữ nguyên (Control)</h4>
+          <p id="var-control">Toàn bộ cấu trúc 4 Hồi, Avery dẫn dắt, cơ chế chụp ảnh gốc emma_bedroom_snapshot.png, màn hình trong suốt, mannequin 3D và Outro.</p>
+        </div>
+        <div class="diff-col">
+          <h4 data-i18n="s4_col3">Giả thuyết &amp; Chỉ số đo lường</h4>
+          <p id="var-hypothesis">Thiết lập ngưỡng chuẩn Hook Rate, CTR, IPM và CVR để làm mốc đối chiếu trực tiếp cho hai biến thể thử nghiệm.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="maison-table">
+        <thead>
+          <tr>
+            <th data-i18n="vt_th1">Tiêu chí</th>
+            <th data-i18n="vt_th2">Master (Original — Tập 1)</th>
+            <th>Variant 1 (variant1_male.json)</th>
+            <th>Variant 2 (variant2_return_hook.json)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-primary" data-i18n="vt_r1_k">Placement &amp; Tỷ lệ</td>
+            <td>9:16, 4:5, 1:1 (~23s / 690 frames)</td>
+            <td><strong>9:16</strong> (1080 × 1920, ~23s) — Feed / Story-Reel</td>
+            <td><strong>9:16</strong> (1080 × 1920, ~23s) — Feed / Story-Reel</td>
+          </tr>
+          <tr>
+            <td class="cell-primary" data-i18n="vt_r2_k">Biến số thay đổi</td>
+            <td data-i18n-html="vt_r2_m"><em>Bản chuẩn (Baseline)</em></td>
+            <td data-i18n-html="vt_r2_v1"><strong>Nhân vật chính &amp; Kho trang phục:</strong> Đổi Emma sang <strong>Lucas</strong> (25t, hoodie xám) + 4 bộ đồ tiệc nam (Midnight Velvet Tuxedo, Holiday Tartan Blazer, Shearling Street Luxe, Metallic Party Jacket).</td>
+            <td data-i18n-html="vt_r2_v2"><strong>Hình ảnh &amp; VO phần Hook (f0–f75):</strong> Thay cảnh thở dài ướm váy bằng hành động cầm đồ còn mác, nhướng mày nghi ngờ → gấp dứt khoát bỏ vào túi lớn nhãn <strong>“RETURN”</strong> → đẩy túi sang bên.</td>
+          </tr>
+          <tr>
+            <td class="cell-primary" data-i18n="vt_r3_k">Thành phần giữ nguyên</td>
+            <td data-i18n="vt_r3_m">Toàn bộ 4 Hồi</td>
+            <td data-i18n="vt_r3_v1">Giữ nguyên 4 Hồi, nhịp dựng, Avery dẫn dắt (“No fake jawlines. No plastic filters. Stand up.”), cơ chế chụp ảnh gốc (lucas_bedroom_snapshot.png), HUD trong suốt, mannequin 3D nam và Outro.</td>
+            <td data-i18n="vt_r3_v2">Giữ nguyên 100% Hồi 1B (Avery), Hồi 2 (chụp ảnh &amp; chạm logo), Hồi 3 (4 outfit nữ trên emma_bedroom_snapshot.png) và Hồi 4 (quán ăn + Outro).</td>
+          </tr>
+          <tr>
+            <td class="cell-primary" data-i18n="vt_r4_k">Giả thuyết (Hypothesis)</td>
+            <td data-i18n="vt_r4_m">Thiết lập mức chuẩn tệp nữ US.</td>
+            <td data-i18n-html="vt_r4_v1"><strong>Nếu</strong> đổi sang nhân vật nam mặc hoodie, giữ nguyên dáng đứng cau có và không sửa dáng người thật qua 4 bộ vest tiệc, <strong>thì</strong> quảng cáo sẽ mở khóa tệp khách hàng nam US ngại thử đồ cầu kỳ, giúp Scale tệp mới mà vẫn giữ nguyên CVR.</td>
+            <td data-i18n-html="vt_r4_v2"><strong>Nếu</strong> thay Hook tĩnh bằng hành động có điểm neo thị giác mạnh (tống đồ còn mác vào túi “RETURN”), <strong>thì</strong> người xem nhận diện ngay nỗi đau “mua rồi trả” trong 2 giây đầu, tăng 3-Second Hook Rate và CTR trên TikTok/Reels.</td>
+          </tr>
+          <tr>
+            <td class="cell-primary" data-i18n="vt_r5_k">KPI Trọng tâm</td>
+            <td>Baseline (Hook Rate, CTR, IPM, CVR)</td>
+            <td data-i18n-html="vt_r5_v1"><strong>CTR, IPM, CVR</strong> nhóm Nam (US 18–34) &amp; <strong>CPI</strong> so với tệp Nữ.</td>
+            <td data-i18n-html="vt_r5_v2"><strong>3-Second Hook Rate, Thumb-stop Ratio, Hold Rate</strong> (&gt; 5s) &amp; <strong>CTR</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 05: MULTI-RATIO EDGE-TO-EDGE CENTER-INTERSECTION -->
+  <section id="sec-ratios" class="story-section">
+    <div class="section-opener">
+      <div class="section-index" data-i18n="s5_index">05 · Kỹ thuật Đa tỷ lệ (9:16 · 4:5 · 1:1)</div>
+      <h2 class="section-title" data-i18n="s5_title">Cắt tràn viền từ vùng giao nhau trung tâm — tuyệt đối không dùng nền mờ hai bên</h2>
+      <p class="section-subline" data-i18n="s5_subline">Cảnh quay gốc từ Google Flow và lớp giao diện Remotion được neo theo một Vùng Giao nhau An toàn (Common Core Safe Zone), đảm bảo khi xuất 4:5 hay 1:1 hình ảnh luôn đầy khung tràn mép.</p>
+    </div>
+
+    <div class="ratio-workbench">
+      <div>
+        <div class="panel-kicker" data-i18n="s5_kicker">Kiểm tra Vùng An toàn Đa tỷ lệ</div>
+        <h3 style="font-family: var(--font-headline); font-weight: 400; font-size: var(--subhead-size); margin: var(--space-xs) 0 var(--space-sm);" data-i18n="s5_h3">Quy tắc Edge-to-Edge Center-Intersection</h3>
+        <p style="color: var(--on-surface-variant);" data-i18n="s5_p1">Nhiều quy trình dựng tự động lấp đầy tỷ lệ 1:1 bằng cách nhân bản video 9:16 làm nền mờ hai bên (Gaussian blur pillarbox). Cách làm đó phá vỡ tính điện ảnh và tạo cảm giác video tái chế rẻ tiền.</p>
+        <p style="color: var(--on-surface-variant);" data-i18n-html="s5_p2">Thay vào đó, toàn bộ bố cục Tập 1 đặt Emma, Avery, màn hình giả lập, phụ đề và Ending Card vào <strong>Vùng Giao nhau Trung tâm (1080 × 1080 Center Core)</strong>. Khi xuất <strong>9:16</strong>, <strong>4:5</strong> hay <strong>1:1</strong>, máy quay chỉ cắt tràn viền (full-bleed crop) từ tâm — sạch sẽ, sắc nét ở mọi placement.</p>
+
+        <div class="ratio-btn-group" role="group" aria-label="Chọn tỷ lệ kiểm tra" data-i18n-aria="s5_btn_aria">
+          <button type="button" class="act-btn is-active" onclick="selectRatio('overlay')" id="ratio-btn-overlay" data-i18n="ratio_overlay_btn">Xem cả 3 chồng lớp</button>
+          <button type="button" class="act-btn" onclick="selectRatio('916')" id="ratio-btn-916">9:16 (1080×1920)</button>
+          <button type="button" class="act-btn" onclick="selectRatio('45')" id="ratio-btn-45">4:5 (1080×1350)</button>
+          <button type="button" class="act-btn" onclick="selectRatio('11')" id="ratio-btn-11">1:1 (1080×1080)</button>
+        </div>
+
+        <div class="hairline-panel">
+          <div class="panel-kicker" id="ratio-spec-kicker">Chế độ: Chồng lớp 3 Vùng Cắt</div>
+          <p id="ratio-spec-desc" style="margin-top: var(--space-xs);">Khung ngoài cùng là 9:16 (Reels/TikTok/Shorts). Hai đường cắt ngang màu champagne đánh dấu ranh giới 4:5 (Meta Feed) và 1:1 (Square). Mọi nhân vật, HUD và text đều nằm trọn bên trong lõi trung tâm 1:1 trừ phần trang trí nền phòng ngủ trên/dưới.</p>
+        </div>
+      </div>
+
+      <div class="ratio-canvas-stage">
+        <svg viewBox="0 0 270 480" aria-label="Sơ đồ cắt tràn viền đa tỷ lệ 9:16, 4:5 và 1:1 từ vùng giao nhau trung tâm" data-i18n-aria="s5_svg_aria">
+          <defs>
+            <linearGradient id="msCtaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#A559F1"/>
+              <stop offset="45%" stop-color="#F03FB4"/>
+              <stop offset="80%" stop-color="#FB4760"/>
+              <stop offset="100%" stop-color="#FE5F3F"/>
+            </linearGradient>
+          </defs>
+          <!-- Master 9:16 Canvas (270 x 480 scaled from 1080 x 1920) -->
+          <rect x="2" y="2" width="266" height="476" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+          <!-- Ambient bedroom floor & ceiling extension (visible in 9:16, cleanly cropped out in 4:5 / 1:1) -->
+          <line x1="2" y1="68" x2="268" y2="68" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="135" y="42" text-anchor="middle" fill="var(--secondary)" font-family="JetBrains Mono, monospace" font-size="8" data-i18n="s5_svg_top">VÙNG TRẦN PHÒNG (CROP Ở 4:5 / 1:1)</text>
+          <text x="135" y="446" text-anchor="middle" fill="var(--secondary)" font-family="JetBrains Mono, monospace" font-size="8" data-i18n="s5_svg_bot">VÙNG SÀN &amp; UI TIKTOK SAFE MARGIN</text>
+
+          <!-- 4:5 Frame (270 x 337.5 centered -> y from 71 to 409) -->
+          <rect id="frame-45" x="4" y="71" width="262" height="338" fill="none" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text id="label-45" x="12" y="85" fill="var(--data-4)" font-family="JetBrains Mono, monospace" font-size="8">4:5 FEED (1080×1350)</text>
+
+          <!-- 1:1 Frame / Center Intersection Core (270 x 270 centered -> y from 105 to 375) -->
+          <rect id="frame-11" x="6" y="105" width="258" height="270" fill="var(--surface-container-low)" fill-opacity="0.55" stroke="var(--tertiary)" stroke-width="1.8"/>
+          <text id="label-11" x="14" y="120" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="8.5">1:1 CENTER INTERSECTION (1080×1080)</text>
+
+          <!-- Core Action Inside 1:1 Safe Zone (Emma + Avery + Holographic HUD + Subtitles) -->
+          <rect x="34" y="138" width="202" height="154" fill="var(--holo-bg)" stroke="var(--holo-border)" stroke-width="1"/>
+          <!-- Mannequin icon -->
+          <circle cx="68" cy="170" r="9" fill="none" stroke="var(--holo-scan)" stroke-width="1"/>
+          <path d="M56 184 L80 184 L74 252 L62 252 Z" fill="none" stroke="var(--holo-scan)" stroke-width="1"/>
+          <!-- Emma & Avery locked silhouette -->
+          <circle cx="164" cy="166" r="11" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1"/>
+          <path d="M148 182 L180 182 L184 264 L144 264 Z" fill="var(--avery-rose)" fill-opacity="0.35" stroke="var(--on-surface)" stroke-width="1"/>
+          <text x="164" y="278" text-anchor="middle" fill="var(--positive)" font-family="JetBrains Mono, monospace" font-size="7.5">EMMA + HUD LOCKED</text>
+
+          <!-- Safe Subtitle & ACCEPT button inside 1:1 bottom safe zone -->
+          <rect x="44" y="302" width="182" height="22" fill="url(#msCtaGrad)"/>
+          <text x="135" y="316" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">ACCEPT // OUTRO CTA</text>
+          <rect x="30" y="334" width="210" height="24" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="135" y="349" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" data-i18n="s5_svg_sub">Dynamic Subtitle (Vùng giao nhau an toàn)</text>
+
+          <!-- Top/Bottom Dim Mask when inspecting 4:5 or 1:1 -->
+          <rect id="mask-top" x="2" y="2" width="266" height="69" fill="var(--background)" opacity="0"/>
+          <rect id="mask-bottom" x="2" y="409" width="266" height="69" fill="var(--background)" opacity="0"/>
+        </svg>
+
+        <div class="ratio-readout">
+          <span id="ratio-dim-readout">KHUNG HIỂN THỊ: ALL-3 OVERLAY</span>
+          <span data-i18n="s5_readout_ban">BLURRED SIDEBARS: 0 PX (CẤM TUYỆT ĐỐI)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: COUNCIL APPROVAL GATE (ACCEPT TO UNLOCK RENDER) -->
+  <section id="sec-approval" class="approval-gate">
+    <div class="section-opener" style="margin-bottom: var(--space-lg);">
+      <div class="section-index" data-i18n="s6_index">06 · Cổng Phê duyệt Hội đồng Skylink Lab</div>
+      <h2 class="section-title" data-i18n="s6_title">Tất cả thông số đã khóa. Chỉ còn một cú chạm của Hội đồng.</h2>
+      <p class="section-subline" data-i18n-html="s6_subline">Nhấn nút <strong>ACCEPT</strong> để xác nhận phê duyệt Bước 1 &amp; Kịch bản Tập 1, mở khóa tiến trình đặt hàng Google Flow và render Remotion.</p>
+    </div>
+
+    <div class="avery-cue">
+      <div class="avery-cue-head">
+        <span class="avery-portrait-ring">
+          <img src="./assets/avery-portrait.png" alt="Avatar Avery" data-i18n-alt="avery_avatar_alt" class="avery-portrait-img avery-portrait-sm" width="36" height="36">
+        </span>
+        <strong data-i18n="s6_cue_label">Thông điệp kết từ Avery</strong>
+      </div>
+      <span data-i18n="s6_cue_text">“Trong Tập 1, Emma chỉ cần chạm nút ACCEPT trên màn hình giả lập để nhìn thấy phiên bản tự tin nhất của mình. Còn lúc này, quyền bấm nút ACCEPT nằm trong tay Hội đồng Skylink Lab. Nếu mọi biến số đều rõ ràng và xứng đáng để sản xuất, hãy bấm ACCEPT — chúng tôi sẽ khởi chạy pipeline ngay lập tức.”</span>
+    </div>
+
+    <div class="gate-checklist">
+      <label class="gate-check-item">
+        <input type="checkbox" id="chk-market" onchange="onChecklistChange()">
+        <span>
+          <span class="gate-check-title" data-i18n="s6_c1_t">1. Phê duyệt Phân tích Thị trường Mỹ &amp; Hướng định vị Superapp</span>
+          <span class="gate-check-desc" data-i18n="s6_c1_d">Xác nhận đối chiếu 4 đối thủ (CapCut, Canva, Picsart, Remini), 2 khoảng trống thị trường và định hướng “1 Ảnh tĩnh → Chuỗi Video kể chuyện giữ dáng thật”.</span>
+        </span>
+      </label>
+
+      <label class="gate-check-item">
+        <input type="checkbox" id="chk-script" onchange="onChecklistChange()">
+        <span>
+          <span class="gate-check-title" data-i18n="s6_c2_t">2. Phê duyệt Kịch bản Tập 1 (Emma – Avery – Lucas · 4 Hồi 23s) &amp; Cơ chế Pixel Lock</span>
+          <span class="gate-check-desc" data-i18n="s6_c2_d">Xác nhận giữ nguyên nền phòng ngủ, vóc dáng thật, dáng chống hông và biểu cảm cau có trên emma_bedroom_snapshot.png qua 4 lượt bấm ACCEPT.</span>
+        </span>
+      </label>
+
+      <label class="gate-check-item">
+        <input type="checkbox" id="chk-variants" onchange="onChecklistChange()">
+        <span>
+          <span class="gate-check-title" data-i18n="s6_c3_t">3. Phê duyệt Ma trận A/B Testing Đơn biến (Variant 1 &amp; Variant 2)</span>
+          <span class="gate-check-desc" data-i18n="s6_c3_d">Xác nhận variant1_male.json (đổi sang Lucas + 4 outfit nam) và variant2_return_hook.json (đổi Hook túi RETURN trong 75 frames đầu).</span>
+        </span>
+      </label>
+
+      <label class="gate-check-item">
+        <input type="checkbox" id="chk-ratios" onchange="onChecklistChange()">
+        <span>
+          <span class="gate-check-title" data-i18n="s6_c4_t">4. Phê duyệt Chuẩn Đa tỷ lệ 9:16 · 4:5 · 1:1 Cắt Tràn Viền Trung tâm</span>
+          <span class="gate-check-desc" data-i18n="s6_c4_d">Xác nhận sử dụng vùng giao nhau trung tâm 1:1 làm lõi an toàn, không dùng nền mờ hai bên khi xuất bản đa kênh.</span>
+        </span>
+      </label>
+    </div>
+
+    <div class="gate-input-group">
+      <label for="council-note-input" class="gate-input-label" data-i18n="s6_note_label">Ghi chú / Chỉ thị bổ sung từ Hội đồng Skylink Lab (tùy chọn)</label>
+      <textarea id="council-note-input" class="gate-textarea" placeholder="Nhập ghi chú chỉnh sửa hoặc xác nhận ưu tiên biến thể trước khi mở khóa render…" data-i18n-placeholder="s6_note_ph" oninput="onNoteInput()"></textarea>
+    </div>
+
+    <div class="gate-actions">
+      <button type="button" class="btn-primary" id="btn-council-accept" onclick="approvePipeline()">
+        ACCEPT — Phê duyệt chạy Kịch bản &amp; Mở khóa Render
+      </button>
+      <button type="button" class="btn-danger-outline" id="btn-council-revise" onclick="requestRevision()" data-i18n="s6_btn_revise">
+        Giữ khóa Render · Yêu cầu chỉnh sửa
+      </button>
+      <button type="button" class="btn-secondary" id="btn-export-brief" onclick="exportApprovalRecord()" data-i18n="s6_btn_export">
+        Xuất Biên bản Duyệt (.txt)
+      </button>
+    </div>
+
+    <div class="gate-status-banner" id="gate-status-banner" role="status">
+      TRẠNG THÁI HIỆN TẠI: CHỜ HỘI ĐỒNG DUYỆT — Tiến trình render Google Flow &amp; Remotion đang khóa (0 tài nguyên tiêu thụ). Hãy kiểm tra 4 hạng mục trên và bấm ACCEPT.
+    </div>
+  </section>
+
+  <!-- PLAIN TEXT SOURCES CREDIT -->
+  <footer class="sources-footer">
+    <strong data-i18n="footer_title">Nguồn dữ liệu tham chiếu</strong>
+    <span data-i18n="footer_text">Tổng hợp từ dữ liệu thực tế Apple App Store (MagicSwap ID 6504757719), Google Play Store (Skylink Labs), Skylink Labs Portal, Ad Swipe File (88 quảng cáo Meta của Canva), Business Model Analyst (Canva Target Market 2026), TechCrunch (Canva Animation &amp; Marketing Acquisitions 2026), Tài liệu đề bài Senior Multimedia MagicSwap và Hồ sơ Kịch bản Master Tập 1 &amp; Biến thể A/B nội bộ.</span>
+  </footer>
+
+</div>
+
+<!-- BILINGUAL APPROVAL CONFIRMATION MODAL -->
+<div class="approval-modal-backdrop" id="approval-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="approval-modal-title" onclick="if(event.target===this) closeApprovalModal()">
+  <div class="approval-modal">
+    <div class="approval-modal-head">
+      <span class="avery-portrait-ring">
+        <img src="./assets/avery-portrait.png" alt="Avatar Avery" data-i18n-alt="avery_avatar_alt" class="avery-portrait-img avery-portrait-sm" width="36" height="36">
+      </span>
+      <div>
+        <span class="approval-modal-kicker" id="modal-kicker">PIPELINE UNLOCKED · ACCEPT CONFIRMED</span>
+        <h3 class="approval-modal-title" id="approval-modal-title">Hội đồng đã phê duyệt Bước 1</h3>
+      </div>
+    </div>
+    <p class="approval-modal-body" id="modal-body">Avery đã nhận lệnh ACCEPT. Hàng đợi Google Flow Clean Plates và tiến trình render Remotion (9:16, 4:5, 1:1 + Variant 1–2) đã sẵn sàng khởi chạy.</p>
+    <div class="approval-modal-meta" id="modal-meta"></div>
+    <div class="approval-modal-actions">
+      <button type="button" class="btn-secondary" onclick="exportApprovalRecord()" id="modal-btn-export">Xuất Biên bản Duyệt (.txt)</button>
+      <button type="button" class="btn-primary" onclick="closeApprovalModal()" id="modal-btn-close">Đóng thông báo</button>
+    </div>
+  </div>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ============================================================================
+// BILINGUAL ENGINE (VI / EN) — AVERY EDITORIAL ART DIRECTOR VOICE
+// ============================================================================
+const LANG_STORAGE_KEY = `magicswap_portal_lang`;
+let currentLang = `vi`;
+let currentVariantKey = `master`;
+let currentRatioKey = `overlay`;
+
+const I18N_VI_CAPTURE = { text: {}, html: {}, placeholder: {}, aria: {}, alt: {}, title: document.title };
+
+const I18N_EN = {
+  title: `MagicSwap × Skylink Lab — Step 1 Handoff & Episode 1 Script (Avery Art Direction)`,
+  text: {
+    brand_mark: `MagicSwap × Skylink Lab // Step 1 Dossier`,
+    nav_1: `01 US Market`,
+    nav_2: `02 Insights`,
+    nav_3: `03 Ep 1 (23s)`,
+    nav_4: `04 A/B Variants`,
+    nav_5: `05 Multi-Ratio`,
+    nav_6: `06 Approval`,
+    hero_kicker: `Pre-Production Handoff · US Market · 2026`,
+    hero_subline: `Direction & Presentation: Avery — Art Director & Stylist · Skylink Lab Board`,
+    hero_lede: `Four US competitors audited (CapCut, Canva, Picsart, Remini). One 4-Act, 23-second Episode 1 script locked (Emma – Avery – Lucas). One multi-ratio crop matrix sealed before a single GPU frame is spent.`,
+    hero_avery_badge: `Opening Note from Avery`,
+    fig1_label: `Audited Competitors`,
+    fig1_val: `4 Apps`,
+    fig2_label: `Episode 1 Master`,
+    fig2_cap: `690 frames @ 30 FPS · 4 Acts`,
+    fig3_label: `Act 3 Anchor`,
+    fig3_val: `1 Still Frame`,
+    fig3_cap: `100% locked body & frowning face`,
+    fig4_label: `Multi-Ratio Spec`,
+    fig4_cap: `Full-bleed crop, 0% blurred sidebars`,
+
+    s1_index: `01 · US Market Audit`,
+    s1_title: `They win the first three seconds on emotion — and leave a lucrative gap wide open.`,
+    s1_subline: `Field notes from Meta Ads Library, US App Store / Google Play reviews, and product positioning across the four giants standing in front of MagicSwap.`,
+    s1_cue_label: `Avery's Take`,
+    s1_cue_text: `“Stop guessing how US users feel. Read our own Store reviews — then look at how those four giants buy attention on Meta and TikTok.”`,
+    s1_ios_stat: `~4.4 ★ (150+ ratings)`,
+    s1_ios_h3: `The Superapp Foundation Taking Shape`,
+    s1_ios_li1: `Version 2.0.23 unlocked frictionless onboarding: users run their first AI edit before creating an account.`,
+    s1_ios_li2: `Unified feature stack: AI video trends, photo animator, virtual try-on, hairstyle changer, object remover, photo restore, digicam / Y2K.`,
+    s1_ios_li3: `Clear runway to prove real photo-to-video craft instead of being boxed in as a novelty face-swap toy.`,
+    s1_and_h3: `Two Pain Points Creative & UX Must Fix`,
+    s1_and_li1: `Over 50,000 downloads, yet Android ratings expose processing lag, rough UX edges, and an aggressive paywall firing before Time-to-Value.`,
+    s1_and_li2: `As MagicSwap expands from FaceSwap to Superapp, any ad that fails to prove real skin and real hair triggers instant US skepticism: “wax face / plastic body.”`,
+
+    t1_th1: `Competitor & Role`,
+    t1_th2: `Platform Reach & Core Audience`,
+    t1_th3: `Creative Format & 0–3s Hook`,
+    t1_th4: `Edit Craft & Market Bottleneck`,
+    t1_c1_f: `UGC creators sharing fast edit hacks; 1-tap screen recordings with swipe-reveal wipes. Hooks hit speed (“Stop spending 2 hours editing…”) and nostalgia trends (2016 vs 2026).`,
+    t1_c2_f: `Isolated single-use-case Meta campaigns (1,633 active ads; 27-day median = 1.6× industry). Led by Text Overlay (67/88 ads), Screen Recording (25), App Mockup (15), and Relatability hooks (36).`,
+    t1_c3_f: `Rapid Before/After split-screens; handheld UGC paired with AI talking-head avatars. Hooks call out raw friction (“Ruined a good photo with bad background?”) + 1-tap AI Replace.`,
+    t1_c4_f: `Real-time wipe slider dragged across blurry portraits; tight-frame emotional reaction UGC. Hooks tap regret (“Don’t delete that blurry photo…”) or instant curiosity.`,
+
+    ch1_title: `Anatomy of Canva's 88 Winning Meta Ads`,
+    ch1_meta: `Source: Ad Swipe File (1,633 active ads · 27-day median)`,
+    ch1_sec1: `VISUAL FORMAT`,
+    ch1_sec2: `OPENING HOOK (0–3S)`,
+    ch1_h1: `Relatability`,
+    ch1_h2: `Direct Question`,
+    ch1_h3: `Curiosity`,
+    ch1_cap_label: `Takeaway for MagicSwap`,
+    ch1_cap_text: `UI-led creative paired with a Relatability hook and 1-tap screen proof dominates the US feed — the exact spine of Act 1 and Act 3 in Episode 1.`,
+
+    ch2_title: `US Market White-Space Map`,
+    ch2_meta: `1-Tap Speed (Time-to-Value) vs. Multi-Scene Storytelling`,
+    ch2_zone: `MAGICSWAP BLUE OCEAN`,
+    ch2_remini: `Remini (1 still frame)`,
+    ch2_capcut: `CapCut (Manual edit)`,
+    ch2_target: `1 Photo -> Consistent Video`,
+    ch2_xaxis: `MULTI-SCENE STORYTELLING & CHARACTER CONSISTENCY →`,
+    ch2_yaxis: `1-TAP SPEED (TIME-TO-VALUE) →`,
+    ch2_cap_text: `All four competitors hide AI complexity to sell instant emotion in three seconds. None of them bridge “one honest still frame” into “a consistent, multi-beat video story” for prosumers.`,
+
+    s2_index: `02 · Insights, New Concepts & Scale System`,
+    s2_title: `Prove real skin and real curves by second three — then turn one still frame into a story.`,
+    s2_subline: `Two exposed market gaps translated into two fresh ad concepts built around the Superapp trio: Photo Edit + Video Edit + AI Gen.`,
+    s2_g1_k: `Gap 01 · Visual Credibility`,
+    s2_g1_h3: `Kill the “Wax Face / Skinny Filter” Fear`,
+    s2_g1_p: `US feeds are drowning in glossy, fake AI ads. Top Hook Rate creatives use raw bedroom lighting and real-time wipes to prove pores, stray hair, and real curves stay untouched from frame one.`,
+    s2_g2_k: `Gap 02 · Prosumer White Space`,
+    s2_g2_h3: `The “1 Still Photo → Multi-Scene Story” Bridge`,
+    s2_g2_p: `Remini stops at a still frame; CapCut forces manual timeline assembly. Micro-creators, TikTok Shop affiliates, and prosumers want locked character consistency from try-on edit to beat-matched Reel in a few taps.`,
+    s2_c1_k: `Creative Concept 01 · Visual Comedy Gag`,
+    s2_c1_p: `Sharp visual satire mocking the exact moment a “free” AI app slams users with an early paywall and hands back a plastic mannequin face.`,
+    s2_c1_t1: `Downloads a free app to try party dresses, gets blocked by a paywall on tap one, and receives a stiff wax-statue face.`,
+    triad_opp: `Opportunity`,
+    s2_c1_t2: `A deadpan visual gag — a suited arm reaching straight out of the phone demanding cash — stops the thumb inside two seconds.`,
+    s2_c2_k: `Creative Concept 02 · Utility Retention`,
+    s2_c2_p: `Reframes MagicSwap from a one-off novelty into a practical year-end memory tool users keep installed.`,
+    s2_c2_t1: `Wants to post a holiday recap dump, but only has one rushed, dim, blurry party photo photobombed by strangers.`,
+    s2_c2_t2: `Solves a real utility problem, lifting Retention and paid CVR instead of driving install-and-delete churn.`,
+    s2_scale_badge: `Scale Production Engine · Video-as-Code`,
+    s2_scale_p2: `That separation lets us swap the lead character (Variant 1) or rewrite the opening Hook (Variant 2) by changing JSON fields — zero codebase rebuilds.`,
+
+    s3_index: `03 · Episode 1 Script (Master · 23.0s)`,
+    s3_title: `One frowning bedroom snapshot. Four couture looks. Zero pixels warped.`,
+    s3_subline: `Three-character cast (Emma – Avery – Lucas) across 4 Acts (690 frames @ 30 FPS). Click any beat on the left — or hit ACCEPT inside the holographic simulator on the right — to inspect Strict Pixel Lock.`,
+    s3_cue_label: `Avery's Art Direction`,
+    s3_cue_text: `“In Episode 1, we never cut to a glossy studio. We lock Emma's messy bedroom, her hands-on-hips stance, and her skeptical frown on one real snapshot. The contrast between that deadpan frown and four tailored couture looks is the cleanest proof MagicSwap doesn't fake bodies.”`,
+    tab_b0: `Act 1A · Hook`,
+    tab_b1: `Act 1B · Avery`,
+    tab_b2: `Act 2A · Snapshot`,
+    tab_b3: `Act 2B · Logo Tap`,
+    tab_b4: `Act 3A · HUD Open`,
+    tab_b5: `Act 3B · 4 Outfits`,
+    tab_b6: `Act 4A · Diner`,
+    tab_b7: `Act 4B · Outro`,
+    s3_spec_action: `Action & Visual Direction`,
+    s3_outfit_kicker: `Quick-switch Act 3B Looks (75 frames / outfit)`,
+    s3_holo_caption: `Transparent Holographic HUD Simulator`,
+    s3_diner_svg: `WARM DINER · EMMA & LUCAS`,
+    lock_bg: `BEDROOM BG: LOCK`,
+    lock_body: `REAL BODY: 100%`,
+    lock_pose: `HANDS-ON-HIPS: LOCK`,
+    lock_face: `FROWNING FACE: LOCK`,
+    btn_prev_beat: `← Previous Beat`,
+    btn_next_beat: `Next Beat →`,
+    s3_assets_summary: `Google Flow & Image-to-Image Asset Order List (10 Episode 1 Assets)`,
+    s3_assets_toggle: `Expand / Collapse ↓`,
+    at_th1: `No.`,
+    at_th2: `Asset Filename`,
+    at_th3: `Type`,
+    at_th4: `Act`,
+    at_th5: `Lock & Production Spec`,
+    at_act1a: `Act 1A`,
+    at_act1b: `Act 1B`,
+    at_act2a: `Act 2A`,
+    at_act2b: `Act 2B`,
+    at_act3hud: `Act 3 (HUD)`,
+    at_act3bg: `Act 3 (Plate)`,
+    at_act4a: `Act 4A`,
+    at_t3b: `Anchor Still`,
+    at_t69: `4 Swap Stills`,
+    at_r1: `Emma in oversized grey hoodie surrounded by shopping bags & RETURN bag, 35mm handheld.`,
+    at_r2: `Avery in orange-pink-violet satin gradient blazer + silver signet ring enters bedroom.`,
+    at_r3: `Emma stands hands-on-hips frowning; Avery raises phone and snaps one candid shot.`,
+    at_r3b: `Single anchor still from Avery's phone angle: messy bedroom, hands on hips, frowning face.`,
+    at_r4: `Tight close-up of Avery's hand (gradient satin cuff + silver ring) tapping the MagicSwap icon.`,
+    at_r5: `Both characters stand in the bedroom looking forward and tapping air (zero baked-in graphics).`,
+    at_r69: `Image-to-Image from 03B: swap 4 party outfits while locking 100% background, body, pose & frown.`,
+    at_r10: `Emma in everyday black leather jacket walks into a warm neighborhood diner to meet Lucas in flannel.`,
+
+    s4_index: `04 · Single-Variable A/B Testing`,
+    s4_title: `One independent variable per test — let performance data settle the debate.`,
+    s4_subline: `Strict single-variable discipline on 9:16 vertical (1080 × 1920): benchmark Variant 1 and Variant 2 directly against Episode 1 Master.`,
+    s4_col1: `Test Variable`,
+    s4_col2: `Locked Control`,
+    s4_col3: `Hypothesis & Primary KPIs`,
+    vt_th1: `Criterion`,
+    vt_th2: `Master (Original — Ep 1)`,
+    vt_r1_k: `Placement & Ratio`,
+    vt_r2_k: `Test Variable`,
+    vt_r3_k: `Locked Control`,
+    vt_r3_m: `All 4 Acts`,
+    vt_r3_v1: `Same 4 Acts, edit rhythm, Avery direction (“No fake jawlines. No plastic filters. Stand up.”), anchor snapshot (lucas_bedroom_snapshot.png), transparent HUD, male 3D mannequin, and Outro.`,
+    vt_r3_v2: `100% identical Act 1B (Avery), Act 2 (snapshot & logo tap), Act 3 (4 women's outfits on emma_bedroom_snapshot.png), and Act 4 (diner + Outro).`,
+    vt_r4_k: `Hypothesis`,
+    vt_r4_m: `Establishes US female mid-size baseline.`,
+    vt_r5_k: `Primary KPIs`,
+
+    s5_index: `05 · Multi-Ratio Architecture (9:16 · 4:5 · 1:1)`,
+    s5_title: `Full-bleed center crop from the common core — never blurred sidebars.`,
+    s5_subline: `Google Flow plates and Remotion HUD layers anchor to one 1080 × 1080 Common Core Safe Zone, so 4:5 and 1:1 exports stay edge-to-edge sharp.`,
+    s5_kicker: `Multi-Ratio Safe Zone Inspector`,
+    s5_h3: `Edge-to-Edge Center-Intersection Rule`,
+    s5_p1: `Lazy automation fills 1:1 frames by duplicating 9:16 footage into blurred sidebars (Gaussian pillarbox). It kills cinematic polish and screams recycled ad creative.`,
+    ratio_overlay_btn: `Inspect All-3 Overlay`,
+    s5_svg_top: `CEILING ZONE (CROPPED IN 4:5 / 1:1)`,
+    s5_svg_bot: `FLOOR & TIKTOK UI SAFE MARGIN`,
+    s5_svg_sub: `Dynamic Subtitle (Common Safe Core)`,
+    s5_readout_ban: `BLURRED SIDEBARS: 0 PX (STRICTLY BANNED)`,
+
+    s6_index: `06 · Skylink Lab Board Approval Gate`,
+    s6_title: `Every spec is locked. One tap from the Board to roll.`,
+    s6_cue_label: `Closing Note from Avery`,
+    s6_cue_text: `“In Episode 1, Emma taps ACCEPT on a floating screen to see what she's capable of. Right now, the ACCEPT button belongs to the Skylink Lab Board. If every variable earns its keep, tap ACCEPT — we'll fire the pipeline immediately.”`,
+    s6_c1_t: `1. Approve US Market Audit & Superapp Positioning`,
+    s6_c1_d: `Confirm 4-competitor benchmark (CapCut, Canva, Picsart, Remini), 2 market gaps, and the “1 Still Frame → Consistent Story” direction.`,
+    s6_c2_t: `2. Approve Episode 1 Script (Emma – Avery – Lucas · 4 Acts 23s) & Pixel Lock`,
+    s6_c2_d: `Confirm 100% lock on bedroom background, real curves, hands-on-hips pose, and frowning face on emma_bedroom_snapshot.png across all 4 ACCEPT taps.`,
+    s6_c3_t: `3. Approve Single-Variable A/B Matrix (Variant 1 & Variant 2)`,
+    s6_c3_d: `Confirm variant1_male.json (Lucas + 4 men's party looks) and variant2_return_hook.json (RETURN bag physical hook in frames 0–75).`,
+    s6_c4_t: `4. Approve Multi-Ratio 9:16 · 4:5 · 1:1 Full-Bleed Center Crop`,
+    s6_c4_d: `Confirm 1:1 center intersection core across all placements with zero blurred sidebars.`,
+    s6_note_label: `Board Notes / Production Directives (Optional)`,
+    s6_btn_revise: `Hold Render · Request Revisions`,
+    s6_btn_export: `Export Approval Record (.txt)`,
+
+    footer_title: `Reference Sources`,
+    footer_text: `Compiled from Apple App Store (MagicSwap ID 6504757719), Google Play Store (Skylink Labs), Skylink Labs Portal, Ad Swipe File (88 Canva Meta Ads), Business Model Analyst (Canva Target Market 2026), TechCrunch (Canva Animation & Marketing Acquisitions 2026), MagicSwap Senior Multimedia Brief, and internal Episode 1 Master & A/B Variant specs.`
+  },
+  html: {
+    hero_title: `We don't sell illusions. We sell the moment you recognize <em>yourself</em>.`,
+    hero_avery_p1: `Board of Skylink Lab — I'm <strong>Avery</strong>. My rule is simple: before we burn a cent of GPU budget on Google Flow or spin up Remotion batches, every market thesis and every frame coordinate has to hold up on paper.`,
+    hero_avery_p2: `In front of you is the complete Step 1 handoff. If the competitor evidence, the pixel-lock mechanism on Emma's bedroom snapshot, and the multi-ratio crop rules hold water — hit <strong>ACCEPT</strong> at the bottom. Until you do, the render pipeline stays locked at zero waste.`,
+    t1_c1_p: `Cross-platform (Mobile, heavy Desktop, Web, deep TikTok Ads Manager integration).<span class="mono-note">60% Creators / Sellers · 40% Everyday Users</span>`,
+    t1_c1_g: `0.8–1.2s beat-synced cuts; sound-off dynamic captions. <strong>Bottleneck:</strong> Heavy desktop client, creeping Pro paywalls, still demands manual timeline editing with zero data-driven batch rendering.`,
+    t1_c2_p: `265M MAU: ~234M Free (moat/reach), ~31M Paid (~87.5% ARR), Enterprise 25+ seats (~$500M ARR).<span class="mono-note">Acquired MagicBrief, Affinity, Cavalry, Leonardo.ai</span>`,
+    t1_c2_g: `Drag-and-drop ad timelines, 3–5 word supers, AI voiceover, Canva Grow. <strong>Bottleneck:</strong> Built as a marketing OS — doesn't solve 1-tap mobile character consistency from a single selfie to a multi-beat transformation video.`,
+    t1_c3_p: `Mobile, Web Editor, Desktop, plus a strong B2B embedded API / SDK ecosystem.<span class="mono-note">55% Creators / SMB · 45% Everyday Users</span>`,
+    t1_c3_g: `Deliberate film grain & shaky cam to dodge the “fake AI ad” sheen; native TikTok white-bordered captions. <strong>Bottleneck:</strong> Cluttered UI and uneven AI video motion.`,
+    t1_c4_p: `Mobile-first & lightweight Web. Closest direct feature mirror to MagicSwap in the US.<span class="mono-note">80% US Everyday · 20% Creators</span>`,
+    t1_c4_g: `Stripped-back framing that pushes eyes straight to skin pores and hair strands; *whoosh* SFX + music swell at second four. <strong>Bottleneck:</strong> Stops at a single still or 3s clip — no multi-scene narrative engine.`,
+    s2_c1_t3: `<strong>Photo Edit</strong> real-skin lighting → <strong>AI Gen</strong> 3 holiday dresses → <strong>Video Edit</strong> beat-matched Outfit Check Reel.`,
+    s2_c2_t3: `<strong>Photo Edit</strong> (Remove Object + Restore + AI Lighting) → <strong>AI Gen</strong> toast motion → <strong>Video Edit</strong> 15s Recap export.`,
+    s2_scale_p1: `To scale variants without degrading craft, production splits into two independent lanes: <strong>Google Flow</strong> renders clean cinematic plates only (zero text, zero UI); <strong>Remotion</strong> reads Zod-validated JSON configs to drive the transparent HUD, 3D mannequin, kinetic captions, and multi-ratio Outro.`,
+    vt_r2_m: `<em>Baseline Control</em>`,
+    vt_r2_v1: `<strong>Lead Character & Wardrobe:</strong> Swap Emma for <strong>Lucas</strong> (25, grey hoodie) + 4 men's party looks (Midnight Velvet Tuxedo, Holiday Tartan Blazer, Shearling Street Luxe, Metallic Party Jacket).`,
+    vt_r2_v2: `<strong>Opening Hook Visual & VO (f0–f75):</strong> Replace passive sigh with physical action — holds tagged garment, raises skeptical brow → folds and stuffs it into a large <strong>“RETURN”</strong> bag → shoves it aside.`,
+    vt_r4_v1: `<strong>If</strong> we cast a regular-build guy in a hoodie, lock his skeptical stance, and never fake his jawline across 4 party looks, <strong>then</strong> we unlock style-shy US men (18–34) and scale a new audience while holding CVR.`,
+    vt_r4_v2: `<strong>If</strong> we replace a static mood hook with a sharp visual anchor (stuffing tagged clothes into a “RETURN” bag), <strong>then</strong> viewers clock the “buy-and-return” pain inside two seconds, lifting 3-Second Hook Rate and CTR.`,
+    vt_r5_v1: `<strong>CTR, IPM, CVR</strong> among US Men (18–34) &amp; <strong>CPI</strong> vs. Female baseline.`,
+    vt_r5_v2: `<strong>3-Second Hook Rate, Thumb-stop Ratio, Hold Rate</strong> (&gt; 5s) &amp; <strong>CTR</strong>.`,
+    s5_p2: `Instead, Episode 1 frames Emma, Avery, the floating HUD, subtitles, and End Card inside one <strong>1080 × 1080 Center Core</strong>. Exporting <strong>9:16</strong>, <strong>4:5</strong>, or <strong>1:1</strong> is a clean full-bleed center crop — sharp on every placement.`,
+    s6_subline: `Tap <strong>ACCEPT</strong> to greenlight Step 1 &amp; Episode 1 Script, unlocking Google Flow asset orders and Remotion batch rendering.`
+  },
+  placeholder: {
+    s6_note_ph: `Add revision notes or variant priority directives before unlocking render…`
+  },
+  aria: {
+    nav_aria: `Dossier navigation`,
+    lang_switch_aria: `Switch language`,
+    ch1_aria: `Chart of visual formats and opening hooks across Canva's 88 Meta ads`,
+    ch2_aria: `US market positioning map comparing MagicSwap against CapCut, Canva, Picsart, and Remini`,
+    s3_tabs_aria: `Episode 1 story beats`,
+    s3_snap_aria: `Anchor snapshot frame emma_bedroom_snapshot.png`,
+    s4_ctrl_aria: `Compare A/B test variants`,
+    s5_btn_aria: `Select aspect ratio to inspect`,
+    s5_svg_aria: `Full-bleed multi-ratio crop diagram for 9:16, 4:5, and 1:1 from common center core`
+  },
+  alt: {
+    avery_portrait_alt: `Portrait of Avery`,
+    avery_avatar_alt: `Avery avatar`
+  }
+};
+
+const BEATS_EN = [
+  {
+    id: `1A`,
+    time: `0:00.0 – 0:02.0 (60 frames)`,
+    frames: `FRAMES f0 – f60`,
+    title: `Beat 1A: The Doubt — Bedroom Floor Friction`,
+    summary: `Emma (23, natural mid-size/curvy build, bare face, messy bun, oversized grey hoodie) sits on her bedroom floor surrounded by shopping bags, receipts, tagged clothes, and a RETURN bag.`,
+    speaker: `Dialogue (Emma VO)`,
+    vo: `“Four holiday invites. Spent hundreds on a dress I'm too scared to wear…”`,
+    action: `Holds up a tagged black slit dress, sighs, sets it down, and looks into lens — half curious, half self-conscious.`,
+    flow: `flow_ep1_01_emma_hook.mp4 (2.5s, 60fps, natural 35mm handheld, zero text, zero UI).`,
+    remotion: `Safe-zone synced subtitles; SFX paper bag rustle, soft sigh, subtle clock tick.`,
+    sceneTag: `INT. EMMA'S BEDROOM`,
+    poseTag: `HOOK · BEDROOM FLOOR`,
+    sub: `“Four holiday invites. Spent hundreds on a dress I'm too scared to wear…”`,
+    mode: `bedroom-hook`,
+    showOutfitControls: false
+  },
+  {
+    id: `1B`,
+    time: `0:02.0 – 0:04.2 (66 frames)`,
+    frames: `FRAMES f60 – f126`,
+    title: `Beat 1B: The Manifesto — Avery Enters`,
+    summary: `Door swings open. Avery (27, Art Director, slicked-back hair, orange-pink-violet satin gradient blazer, heavy silver signet ring on index finger) steps in with deadpan poise.`,
+    speaker: `Dialogue (Avery VO)`,
+    vo: `“No skinny filters. No fake plastic bodies. Stand up.”`,
+    action: `Avery clicks tongue at the pile of bags, steps straight to Emma, and gestures for her to stand.`,
+    flow: `flow_ep1_02_avery_enter.mp4 (2.5s, 60fps, 50mm lens highlighting satin blazer texture, zero text).`,
+    remotion: `Subtle violet rim sweep along blazer lapel; bottom marquee: ✦ NO SKINNY FILTERS ✦ REAL CURVES ONLY ✦.`,
+    sceneTag: `INT. EMMA'S BEDROOM`,
+    poseTag: `AVERY ENTRY · MANIFESTO`,
+    sub: `“No skinny filters. No fake plastic bodies. Stand up.”`,
+    mode: `bedroom-manifesto`,
+    showOutfitControls: false
+  },
+  {
+    id: `2A`,
+    time: `0:04.2 – 0:06.8 (78 frames)`,
+    frames: `FRAMES f126 – f204`,
+    title: `Beat 2A: The Candid Bedroom Snapshot`,
+    summary: `Emma stands in her oversized grey hoodie, hands planted on her hips, frowning in irritation. Without explaining a word, Avery raises a phone and snaps one raw photo.`,
+    speaker: `Dialogue (Emma, caught off guard)`,
+    vo: `“Wait… what are you doing?!”`,
+    action: `Camera flash fires at Frame 180; Emma freezes mid-frown in her exact hands-on-hips stance.`,
+    flow: `flow_ep1_03_bedroom_snap.mp4 (3.0s) + extracted anchor still emma_bedroom_snapshot.png.`,
+    remotion: `Crisp flash burst at f180; sharp mechanical SHUTTER CLICK SFX.`,
+    sceneTag: `INT. EMMA'S BEDROOM`,
+    poseTag: `SNAPSHOT LOCKED · F180`,
+    sub: `“Wait… what are you doing?!”`,
+    mode: `bedroom-snap`,
+    showOutfitControls: false
+  },
+  {
+    id: `2B`,
+    time: `0:06.8 – 0:08.5 (51 frames)`,
+    frames: `FRAMES f204 – f255`,
+    title: `Beat 2B: One Tap to Trigger MagicSwap`,
+    summary: `Tight close-up on Avery's hand holding the phone (gradient satin blazer cuff and silver index signet ring in sharp focus). The MagicSwap icon anchors the screen.`,
+    speaker: `Dialogue (Avery VO)`,
+    vo: `“Watch.”`,
+    action: `Avery's ringed index finger taps the MagicSwap logo with crisp precision.`,
+    flow: `flow_ep1_04_tap_logo.mp4 (I2V 2.0s, soft bedroom bokeh behind phone).`,
+    remotion: `Glass Tap SFX rolling into Holo Power-Up swell as the transparent HUD prepares to unfold.`,
+    sceneTag: `CU · AVERY'S HAND`,
+    poseTag: `TRIGGER · HOLO POWER-UP`,
+    sub: `“Watch.”`,
+    mode: `tap-logo`,
+    showOutfitControls: false
+  },
+  {
+    id: `3A`,
+    time: `0:08.5 – 0:10.2 (51 frames)`,
+    frames: `FRAMES f255 – f306`,
+    title: `Beat 3A: Transparent Holographic HUD Opens`,
+    summary: `A transparent glassmorphism HUD unfolds mid-air in front of Emma and Avery in the bedroom. Three zones: 360° line-art 3D mannequin carousel, raw emma_bedroom_snapshot.png, and the ACCEPT button.`,
+    speaker: `Dialogue (Avery VO)`,
+    vo: `“Your photo. Your real body. Now pick one and hit Accept.”`,
+    action: `Emma eyes her frowning snapshot skeptically; Avery flicks the air to cue Look 01.`,
+    flow: `flow_ep1_05_observing_canvas.mp4 (12.0s clean plate of both watching & tapping mid-air).`,
+    remotion: `Full glassmorphism HUD, rotating 3D line-art mannequin, and ORIGINAL POSE: LOCKED badge.`,
+    sceneTag: `BEDROOM + REMOTION HUD`,
+    poseTag: `PIXEL LOCK · READY`,
+    sub: `“Your photo. Your real body. Now pick one and hit Accept.”`,
+    mode: `hud-open`,
+    showOutfitControls: false
+  },
+  {
+    id: `3B`,
+    time: `0:10.2 – 0:20.2 (300 frames)`,
+    frames: `FRAMES f306 – f606`,
+    title: `Beat 3B: Four Outfit Swaps on One Locked Still`,
+    summary: `Across four ACCEPT taps (75 frames = 2.5s each), a gradient scanline sweeps down emma_bedroom_snapshot.png: messy bedroom, real body, hands-on-hips stance, and frowning face stay 100% locked while four couture looks swap cleanly.`,
+    speaker: `Dialogue (Avery prompting)`,
+    vo: `“Trust me. Hit Accept.” → “Next. Own it. Accept.” → “Dare yourself. Accept.” → “One more. Confidence up. Hit it.”`,
+    action: `Emma shifts from hesitation to wide-eyed disbelief, breaks into a grin, and taps ACCEPT herself on Look 04.`,
+    flow: `4 Swap stills: emma_swap_01_red_silk.png through emma_swap_04_sequin.png (strict I2I locked to 03B).`,
+    remotion: `Spring-animated ACCEPT press synced to hand tap; instant Scanline Wipe; REAL BODY: 100% lock indicator.`,
+    sceneTag: `BEDROOM + REMOTION HUD`,
+    poseTag: `STRICT PIXEL LOCK · 4/4`,
+    sub: `“Trust me. Hit Accept.” — Tap ACCEPT on the simulator to cycle all 4 looks.`,
+    mode: `hud-swap`,
+    showOutfitControls: true
+  },
+  {
+    id: `4A`,
+    time: `0:20.2 – 0:21.7 (45 frames)`,
+    frames: `FRAMES f606 – f651`,
+    title: `Beat 4A: Neighborhood Diner — Real-Life Payoff`,
+    summary: `Hard cut from Emma's grin to a warm evening diner. Wearing her everyday black leather jacket with effortless posture, Emma walks up to Lucas (flannel shirt) waiting at a booth.`,
+    speaker: `Dialogue (Emma VO)`,
+    vo: `“I didn't need to wear it out. I just needed to know I could.”`,
+    action: `Lucas looks up with a warm, relieved smile — grounding the ad in quiet real-world confidence.`,
+    flow: `flow_ep1_06_diner_lucas.mp4 (2.0s warm tungsten diner lighting).`,
+    remotion: `Clean cut; subtle diner door chime (ding) as music drops back for the closing line.`,
+    sceneTag: `INT. WARM DINER · NIGHT`,
+    poseTag: `REAL-LIFE PAYOFF`,
+    sub: `“I didn't need to wear it out. I just needed to know I could.”`,
+    mode: `diner`,
+    showOutfitControls: false
+  },
+  {
+    id: `4B`,
+    time: `0:21.7 – 0:23.0 (39 frames)`,
+    frames: `FRAMES f651 – f690`,
+    title: `Beat 4B: End Card — Multi-Ratio Common Core`,
+    summary: `80% black scrim over the final diner frame. Brand mark, descriptor, and store badges lock cleanly inside the 1:1 common core safe zone for 9:16, 4:5, and 1:1.`,
+    speaker: `Visual & CTA`,
+    vo: `MagicSwap · AI PHOTO & VIDEO GENERATOR · App Store & Google Play Badges`,
+    action: `Hold clean brand lockup for 39 frames to maximize install intent (CTR / IPM).`,
+    flow: `Final frame of flow_ep1_06_diner_lucas.mp4 held beneath scrim.`,
+    remotion: `Render MagicSwap icon + wordmark, AI PHOTO & VIDEO GENERATOR line, and iOS + Android store badges.`,
+    sceneTag: `OUTRO OVERLAY 80% BLACK`,
+    poseTag: `CENTER SAFE ZONE LOCKED`,
+    sub: `MagicSwap — AI PHOTO & VIDEO GENERATOR (Android + iOS)`,
+    mode: `outro`,
+    showOutfitControls: false
+  }
+];
+
+const OUTFITS_EN = [
+  {
+    name: `01 · Deep Red Allure`,
+    frames: `f306 – f381`,
+    vo: `“Trust me. Hit Accept.”`,
+    desc: `High-slit wine satin gown tailored cleanly to Emma's real curves on her exact frowning stance.`,
+    torsoColor: `var(--error)`,
+    skirtColor: `var(--avery-rose)`,
+    detailColor: `var(--tertiary)`
+  },
+  {
+    name: `02 · Crimson Tweed`,
+    frames: `f381 – f456`,
+    vo: `“Next. Own it. Accept.”`,
+    desc: `Cinched red-and-white tweed blazer with crimson tights — real frame and messy bedroom untouched.`,
+    torsoColor: `var(--avery-warm)`,
+    skirtColor: `var(--error)`,
+    detailColor: `var(--on-surface)`
+  },
+  {
+    name: `03 · Polka Dot Rebel`,
+    frames: `f456 – f531`,
+    vo: `“Dare yourself. Accept.”`,
+    desc: `Sculpted black corset paired with a polka-dot statement cape — deadpan frown still locked.`,
+    torsoColor: `var(--background)`,
+    skirtColor: `var(--surface-container-high)`,
+    detailColor: `var(--on-surface)`
+  },
+  {
+    name: `04 · G7X Flash Sequin`,
+    frames: `f531 – f606`,
+    vo: `“One more. Confidence up. Hit it.”`,
+    desc: `Direct-flash black sequin dress catching real highlights across her natural silhouette.`,
+    torsoColor: `var(--surface-container-high)`,
+    skirtColor: `var(--background)`,
+    detailColor: `var(--holo-scan)`
+  }
+];
+
+const VARIANTS_EN = {
+  master: {
+    tag: `MASTER // EPISODE 1 BASELINE`,
+    placement: `FORMATS: 9:16 · 4:5 · 1:1 (~23s / 690f)`,
+    heading: `Master — Emma – Avery – Lucas (US Mid-Size / Curvy Female)`,
+    change: `Baseline control establishing real-body honesty in holiday partywear.`,
+    control: `Full 4-Act structure, Avery direction, emma_bedroom_snapshot.png anchor, transparent HUD, 3D mannequin, and Outro.`,
+    hypothesis: `Sets baseline Hook Rate, CTR, IPM, and CVR benchmarks for both single-variable tests.`
+  },
+  v1: {
+    tag: `VARIANT 1 // variant1_male.json`,
+    placement: `FORMAT: 9:16 (1080 × 1920, ~23s)`,
+    heading: `Variant 1 — Male Lead Swap (Lucas) + 4 Men's Party Looks`,
+    change: `Replaces Emma with Lucas (25, regular build, grey hoodie) + 4 men's looks: Midnight Velvet Tuxedo, Holiday Tartan Blazer, Shearling Street Luxe, Metallic Party Jacket.`,
+    control: `Identical 4 Acts, edit rhythm, Avery direction (“No fake jawlines. No plastic filters. Stand up.”), lucas_bedroom_snapshot.png frown lock, male 3D mannequin, and Outro.`,
+    hypothesis: `If we swap in a regular-build guy without faking his jawline across 4 party looks, we unlock style-shy US men (18–34) and scale a new audience while holding CVR and CPI.`
+  },
+  v2: {
+    tag: `VARIANT 2 // variant2_return_hook.json`,
+    placement: `FORMAT: 9:16 (1080 × 1920, ~23s)`,
+    heading: `Variant 2 — Hook Visual & VO Swap (f0–f75): The “RETURN” Bag`,
+    change: `Touches Act 1A only (Frames 0–75): Emma sits among shopping bags, holds a tagged outfit with a raised brow, folds and shoves it into a bold “RETURN” bag, and pushes it aside.`,
+    control: `100% identical Act 1B (Avery), Act 2 (candid snapshot & logo tap), Act 3 (4 women's outfits on emma_bedroom_snapshot.png), and Act 4 (diner + Outro).`,
+    hypothesis: `If we replace a static mood hook with a sharp physical anchor (“RETURN” bag), viewers clock the buy-and-return pain inside two seconds — lifting 3-Second Hook Rate, Thumb-stop Ratio, Hold Rate (>5s), and CTR.`
+  }
+};
+
+const RATIOS_EN = {
+  overlay: {
+    kicker: `Mode: All-3 Crop Overlay (Master Check)`,
+    desc: `Outer frame is 9:16 (Reels/TikTok/Shorts). Dashed coral line marks 4:5 (Meta Feed); center magenta frame locks the 1:1 square core. Every character, HUD element, and caption sits inside 1:1.`,
+    readout: `VIEWPORT: ALL-3 OVERLAY`,
+    maskOpacity: 0,
+    show45: 1,
+    show11: 1
+  },
+  '916': {
+    kicker: `9:16 Vertical (1080 × 1920 · TikTok / Reels / Shorts)`,
+    desc: `Shows full ceiling-to-floor bedroom context. Top and bottom bands absorb native platform UI (username, caption, progress bar) without touching characters or HUD.`,
+    readout: `VIEWPORT: 9:16 (1080×1920)`,
+    maskOpacity: 0,
+    show45: 0.35,
+    show11: 0.35
+  },
+  '45': {
+    kicker: `4:5 Feed (1080 × 1350 · Meta / IG Feed)`,
+    desc: `Clean full-bleed trim off top and bottom of 9:16. Zero blurred sidebars; Emma, Avery, transparent HUD, and captions hold balanced framing.`,
+    readout: `VIEWPORT: 4:5 (1080×1350 FULL-BLEED)`,
+    maskOpacity: 0.78,
+    show45: 1,
+    show11: 0.4
+  },
+  '11': {
+    kicker: `1:1 Square (1080 × 1080 · In-Feed / Profile Grid)`,
+    desc: `Center Intersection Core: the entire performance, all four ACCEPT taps, kinetic subtitles, and End Card live cleanly inside 1080 × 1080 with zero text clipping.`,
+    readout: `VIEWPORT: 1:1 (1080×1080 CORE)`,
+    maskOpacity: 0.92,
+    show45: 0.25,
+    show11: 1
+  }
+};
+
+function getBeats() { return currentLang === `en` ? BEATS_EN : BEATS; }
+function getOutfits() { return currentLang === `en` ? OUTFITS_EN : OUTFITS; }
+function getVariants() { return currentLang === `en` ? VARIANTS_EN : VARIANTS; }
+function getRatios() { return currentLang === `en` ? RATIOS_EN : RATIOS; }
+
+function captureOriginalViDom() {
+  document.querySelectorAll(`[data-i18n]`).forEach(el => {
+    const key = el.getAttribute(`data-i18n`);
+    if (key && !(key in I18N_VI_CAPTURE.text)) I18N_VI_CAPTURE.text[key] = el.textContent;
+  });
+  document.querySelectorAll(`[data-i18n-html]`).forEach(el => {
+    const key = el.getAttribute(`data-i18n-html`);
+    if (key && !(key in I18N_VI_CAPTURE.html)) I18N_VI_CAPTURE.html[key] = el.innerHTML;
+  });
+  document.querySelectorAll(`[data-i18n-placeholder]`).forEach(el => {
+    const key = el.getAttribute(`data-i18n-placeholder`);
+    if (key && !(key in I18N_VI_CAPTURE.placeholder)) I18N_VI_CAPTURE.placeholder[key] = el.getAttribute(`placeholder`) || ``;
+  });
+  document.querySelectorAll(`[data-i18n-aria]`).forEach(el => {
+    const key = el.getAttribute(`data-i18n-aria`);
+    if (key && !(key in I18N_VI_CAPTURE.aria)) I18N_VI_CAPTURE.aria[key] = el.getAttribute(`aria-label`) || ``;
+  });
+  document.querySelectorAll(`[data-i18n-alt]`).forEach(el => {
+    const key = el.getAttribute(`data-i18n-alt`);
+    if (key && !(key in I18N_VI_CAPTURE.alt)) I18N_VI_CAPTURE.alt[key] = el.getAttribute(`alt`) || ``;
+  });
+}
+
+function resolveInitialLang() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const q = (params.get(`lang`) || ``).toLowerCase();
+    if (q === `en` || q === `vi`) return q;
+  } catch (e) {}
+  try {
+    const saved = (localStorage.getItem(LANG_STORAGE_KEY) || ``).toLowerCase();
+    if (saved === `en` || saved === `vi`) return saved;
+  } catch (e) {}
+  return `vi`;
+}
+
+function setLanguage(lang, syncUrl = true) {
+  currentLang = lang === `en` ? `en` : `vi`;
+  document.documentElement.lang = currentLang;
+  document.title = currentLang === `en` ? I18N_EN.title : I18N_VI_CAPTURE.title;
+
+  try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
+  if (syncUrl) {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set(`lang`, currentLang);
+      window.history.replaceState({}, ``, url.toString());
+    } catch (e) {}
+  }
+
+  const btnVi = document.getElementById(`lang-btn-vi`);
+  const btnEn = document.getElementById(`lang-btn-en`);
+  if (btnVi) {
+    btnVi.classList.toggle(`is-active`, currentLang === `vi`);
+    btnVi.setAttribute(`aria-pressed`, String(currentLang === `vi`));
+  }
+  if (btnEn) {
+    btnEn.classList.toggle(`is-active`, currentLang === `en`);
+    btnEn.setAttribute(`aria-pressed`, String(currentLang === `en`));
+  }
+
+  const dict = currentLang === `en` ? I18N_EN : I18N_VI_CAPTURE;
+  document.querySelectorAll(`[data-i18n]`).forEach(el => {
+    const key = el.getAttribute(`data-i18n`);
+    if (key && key in dict.text) el.textContent = dict.text[key];
+  });
+  document.querySelectorAll(`[data-i18n-html]`).forEach(el => {
+    const key = el.getAttribute(`data-i18n-html`);
+    if (key && key in dict.html) el.innerHTML = dict.html[key];
+  });
+  document.querySelectorAll(`[data-i18n-placeholder]`).forEach(el => {
+    const key = el.getAttribute(`data-i18n-placeholder`);
+    if (key && key in dict.placeholder) el.setAttribute(`placeholder`, dict.placeholder[key]);
+  });
+  document.querySelectorAll(`[data-i18n-aria]`).forEach(el => {
+    const key = el.getAttribute(`data-i18n-aria`);
+    if (key && key in dict.aria) el.setAttribute(`aria-label`, dict.aria[key]);
+  });
+  document.querySelectorAll(`[data-i18n-alt]`).forEach(el => {
+    const key = el.getAttribute(`data-i18n-alt`);
+    if (key && key in dict.alt) el.setAttribute(`alt`, dict.alt[key]);
+  });
+
+  selectBeat(currentBeatIndex);
+  selectVariant(currentVariantKey);
+  selectRatio(currentRatioKey);
+  renderApprovalUI();
+  renderApprovalModalContent();
+}
+
+// Data sets using backtick template literals (defensive JS)
+const BEATS = [
+  {
+    id: `1A`,
+    time: `0:00.0 – 0:02.0 (60 frames)`,
+    frames: `FRAMES f0 – f60`,
+    title: `Phân cảnh 1A: The Doubt — Nỗi tự ti trên sàn phòng ngủ`,
+    summary: `Emma (23 tuổi, vóc dáng đầy đặn tự nhiên, mặt mộc, tóc búi vội, mặc hoodie xám oversize) ngồi bệt dưới sàn phòng ngủ vương vãi túi mua sắm, hóa đơn, quần áo nguyên mác và túi RETURN.`,
+    speaker: `Thoại (Emma VO)`,
+    vo: `“Four holiday invites. Spent hundreds on a dress I'm too scared to wear…”`,
+    action: `Cầm chiếc váy đen cắt xẻ còn nguyên mác lên ướm thử rồi thở dài đặt xuống, nhìn vào ống kính vừa tò mò vừa tự ti.`,
+    flow: `flow_ep1_01_emma_hook.mp4 (2.5s, 60fps, quay 35mm handheld tự nhiên, không chữ, không đồ họa).`,
+    remotion: `Phụ đề đồng bộ Safe Zone; SFX tiếng túi giấy sột soạt, tiếng thở dài, đồng hồ tích tắc.`,
+    sceneTag: `INT. PHÒNG NGỦ EMMA`,
+    poseTag: `HOOK · NGỒI SÀN NHÀ`,
+    sub: `“Four holiday invites. Spent hundreds on a dress I'm too scared to wear…”`,
+    mode: `bedroom-hook`,
+    showOutfitControls: false
+  },
+  {
+    id: `1B`,
+    time: `0:02.0 – 0:04.2 (66 frames)`,
+    frames: `FRAMES f60 – f126`,
+    title: `Phân cảnh 1B: The Manifesto — Avery bước vào`,
+    summary: `Cửa phòng bật mở. Avery (27 tuổi, Art Director, tóc vuốt slicked-back, mặc blazer lụa satin gradient cam-hồng-tím, ngón trỏ đeo nhẫn bạc bản to) sải bước vào với vẻ tỉnh bơ sắc sảo.`,
+    speaker: `Thoại (Avery VO)`,
+    vo: `“No skinny filters. No fake plastic bodies. Stand up.”`,
+    action: `Avery tặc lưỡi nhìn đống túi đồ, bước thẳng tới trước mặt Emma và ra hiệu cô đứng dậy.`,
+    flow: `flow_ep1_02_avery_enter.mp4 (2.5s, 60fps, ống kính 50mm làm nổi bật chất lụa blazer, không chữ).`,
+    remotion: `Viền sáng tím lướt dọc vạt blazer Avery; Dải Marquee mép dưới: ✦ NO SKINNY FILTERS ✦ REAL CURVES ONLY ✦.`,
+    sceneTag: `INT. PHÒNG NGỦ EMMA`,
+    poseTag: `AVERY ENTRY · MANIFESTO`,
+    sub: `“No skinny filters. No fake plastic bodies. Stand up.”`,
+    mode: `bedroom-manifesto`,
+    showOutfitControls: false
+  },
+  {
+    id: `2A`,
+    time: `0:04.2 – 0:06.8 (78 frames)`,
+    frames: `FRAMES f126 – f204`,
+    title: `Phân cảnh 2A: Cú chụp bất ngờ tại phòng ngủ`,
+    summary: `Emma đứng thẳng dậy trong chiếc hoodie xám oversize, hai tay chống nạnh vào hông, cau mày khó chịu. Không giải thích một lời, Avery rút điện thoại giơ lên chụp đúng 1 tấm ảnh gốc.`,
+    speaker: `Thoại (Emma ngơ ngác)`,
+    vo: `“Wait… what are you doing?!”`,
+    action: `Đèn flash camera lóe lên ở Frame 180; Emma khựng lại lúng túng giữa dáng đứng chống hông.`,
+    flow: `flow_ep1_03_bedroom_snap.mp4 (3.0s) + Trích xuất/render ảnh tĩnh gốc emma_bedroom_snapshot.png.`,
+    remotion: `Hiệu ứng chớp flash màn hình tại f180; SFX tiếng SHUTTER CLICK đanh gọn.`,
+    sceneTag: `INT. PHÒNG NGỦ EMMA`,
+    poseTag: `SNAPSHOT LOCKED · F180`,
+    sub: `“Wait… what are you doing?!”`,
+    mode: `bedroom-snap`,
+    showOutfitControls: false
+  },
+  {
+    id: `2B`,
+    time: `0:06.8 – 0:08.5 (51 frames)`,
+    frames: `FRAMES f204 – f255`,
+    title: `Phân cảnh 2B: Cú chạm kích hoạt MagicSwap`,
+    summary: `Cận cảnh đặc tả điện thoại trên tay Avery (lộ rõ cổ tay blazer lụa satin gradient và chiếc nhẫn bạc bản to ở ngón trỏ). Trên màn hình hiện nổi bật logo MagicSwap.`,
+    speaker: `Thoại (Avery VO)`,
+    vo: `“Watch.”`,
+    action: `Ngón tay trỏ đeo nhẫn bạc của Avery nhấn dứt khoát vào biểu tượng MagicSwap trên màn hình.`,
+    flow: `flow_ep1_04_tap_logo.mp4 (Video I2V 2.0s, hậu cảnh phòng ngủ mờ nhẹ).`,
+    remotion: `SFX Glass Tap nối tiếp âm thanh khởi động Holo Power-Up chuẩn bị bung màn hình giả lập.`,
+    sceneTag: `CẬN CẢNH TAY AVERY`,
+    poseTag: `TRIGGER · HOLO POWER-UP`,
+    sub: `“Watch.”`,
+    mode: `tap-logo`,
+    showOutfitControls: false
+  },
+  {
+    id: `3A`,
+    time: `0:08.5 – 0:10.2 (51 frames)`,
+    frames: `FRAMES f255 – f306`,
+    title: `Phân cảnh 3A: Bung Màn hình Giả lập Trong suốt`,
+    summary: `Màn hình giả lập Glassmorphism trong suốt bung mở lơ lửng ngay trước mặt Emma và Avery đang đứng trong phòng ngủ. Gồm 3 vùng: Carousel Mannequin 3D line-art xoay 360°, Tấm ảnh thật emma_bedroom_snapshot.png và nút ACCEPT.`,
+    speaker: `Thoại (Avery VO)`,
+    vo: `“Your photo. Your real body. Now pick one and hit Accept.”`,
+    action: `Emma giữ vẻ mặt ngờ vực khi thấy bức ảnh cau có của mình hiện trên màn hình; Avery đưa tay gạt nhẹ trong không khí chọn bộ đầu tiên.`,
+    flow: `flow_ep1_05_observing_canvas.mp4 (12.0s hậu cảnh 2 nhân vật quan sát & chạm không khí).`,
+    remotion: `Dựng toàn bộ Glassmorphism HUD, Mannequin 3D Line-art SVG/Three.js xoay vòng & nhãn ORIGINAL POSE: LOCKED.`,
+    sceneTag: `PHÒNG NGỦ + REMOTION HUD`,
+    poseTag: `PIXEL LOCK · READY`,
+    sub: `“Your photo. Your real body. Now pick one and hit Accept.”`,
+    mode: `hud-open`,
+    showOutfitControls: false
+  },
+  {
+    id: `3B`,
+    time: `0:10.2 – 0:20.2 (300 frames)`,
+    frames: `FRAMES f306 – f606`,
+    title: `Phân cảnh 3B: 4 Cú Biến Hình Trên Ảnh Gốc (Strict Pixel Lock)`,
+    summary: `Qua 4 lần Emma đưa tay nhấn nút ACCEPT (75 frames = 2.5s mỗi lượt), tia quét laser chạy dọc tấm ảnh gốc emma_bedroom_snapshot.png: nền phòng ngủ, vóc dáng thật, dáng chống hông và gương mặt cau có giữ nguyên 100%, chỉ thay 4 bộ đồ tiệc.`,
+    speaker: `Thoại (Avery thúc giục)`,
+    vo: `“Trust me. Hit Accept.” → “Next. Own it. Accept.” → “Dare yourself. Accept.” → “One more. Confidence up. Hit it.”`,
+    action: `Emma từ ngập ngừng chuyển sang tròn mắt kinh ngạc, bật cười thích thú và tự tin đập tay nhấn ACCEPT ở bộ thứ 4.`,
+    flow: `4 ảnh Swap: emma_swap_01_red_silk.png đến emma_swap_04_sequin.png (Image-to-Image khóa chặt trên 03B).`,
+    remotion: `Nút ACCEPT nảy spring() khớp cú chạm tay thật; Scanline Wipe quét đổi trang phục tức thì; nhãn REAL BODY: 100%.`,
+    sceneTag: `PHÒNG NGỦ + REMOTION HUD`,
+    poseTag: `STRICT PIXEL LOCK · 4/4`,
+    sub: `“Trust me. Hit Accept.” — Bấm ACCEPT trên màn hình để thử từng bộ!`,
+    mode: `hud-swap`,
+    showOutfitControls: true
+  },
+  {
+    id: `4A`,
+    time: `0:20.2 – 0:21.7 (45 frames)`,
+    frames: `FRAMES f606 – f651`,
+    title: `Phân cảnh 4A: Quán ăn đời thực — Tự tin không cần gồng`,
+    summary: `Chuyển thẳng từ nụ cười rạng rỡ của Emma sang quán ăn / taco nhỏ ấm áp buổi tối. Emma mặc chiếc áo khoác da đen thường ngày đầy tự tin bước vào bàn nơi Lucas (sơ mi flannel) đang đợi.`,
+    speaker: `Thoại (Emma VO)`,
+    vo: `“I didn't need to wear it out. I just needed to know I could.”`,
+    action: `Lucas ngước lên mỉm cười nhẹ nhõm và ấm áp đón Emma — thông điệp trân trọng sự chân thực ngoài đời.`,
+    flow: `flow_ep1_06_diner_lucas.mp4 (Video 2.0s, ánh sáng vàng ấm quán ăn).`,
+    remotion: `Cắt cảnh dứt khoát; SFX tiếng chuông cửa quán ăn (ding), nhạc dịu dần nhường chỗ cho câu chốt cảm xúc.`,
+    sceneTag: `INT. QUÁN ĂN ẤM ÁP · ĐÊM`,
+    poseTag: `REAL-LIFE PAYOFF`,
+    sub: `“I didn't need to wear it out. I just needed to know I could.”`,
+    mode: `diner`,
+    showOutfitControls: false
+  },
+  {
+    id: `4B`,
+    time: `0:21.7 – 0:23.0 (39 frames)`,
+    frames: `FRAMES f651 – f690`,
+    title: `Phân cảnh 4B: End Card — Safe Zone Đa Tỷ Lệ`,
+    summary: `Phủ lớp nền đen opacity 80% đè lên khung hình cuối quán ăn. Toàn bộ nhận diện thương hiệu nằm gọn trong vùng giao nhau trung tâm của cả 3 tỷ lệ 9:16, 4:5 và 1:1.`,
+    speaker: `Visual & CTA`,
+    vo: `MagicSwap · AI PHOTO & VIDEO GENERATOR · App Store & Google Play Badges`,
+    action: `Giữ ổn định nhận diện thương hiệu trong 39 frames cuối để tối ưu tỷ lệ bấm cài đặt (CTR / IPM).`,
+    flow: `Sử dụng frame cuối của flow_ep1_06_diner_lucas.mp4 làm nền.`,
+    remotion: `Render Icon + Tên app MagicSwap, dòng AI PHOTO & VIDEO GENERATOR và 2 Badge tải ứng dụng (iOS + Android).`,
+    sceneTag: `OUTRO OVERLAY 80% BLACK`,
+    poseTag: `CENTER SAFE ZONE LOCKED`,
+    sub: `MagicSwap — AI PHOTO & VIDEO GENERATOR (Android + iOS)`,
+    mode: `outro`,
+    showOutfitControls: false
+  }
+];
+
+const OUTFITS = [
+  {
+    name: `01 · Deep Red Allure`,
+    frames: `f306 – f381`,
+    vo: `“Trust me. Hit Accept.”`,
+    desc: `Đầm lụa satin đỏ rượu vang xẻ tà cao — ôm và tôn trọn vòng ngực, eo và hông đẫy đà trên đúng dáng chống hông cau có.`,
+    torsoColor: `var(--error)`,
+    skirtColor: `var(--avery-rose)`,
+    detailColor: `var(--tertiary)`
+  },
+  {
+    name: `02 · Crimson Tweed`,
+    frames: `f381 – f456`,
+    vo: `“Next. Own it. Accept.”`,
+    desc: `Blazer tweed đỏ-trắng chiết eo phối quần tất đỏ quyền lực — chứng minh AI giữ nguyên khung xương thật và phòng ngủ bừa bộn.`,
+    torsoColor: `var(--avery-warm)`,
+    skirtColor: `var(--error)`,
+    detailColor: `var(--on-surface)`
+  },
+  {
+    name: `03 · Polka Dot Rebel`,
+    frames: `f456 – f531`,
+    vo: `“Dare yourself. Accept.”`,
+    desc: `Set corset đen tôn dáng kết hợp áo choàng chấm bi phá cách — giữ nguyên gương mặt cau mày hài hước.`,
+    torsoColor: `var(--background)`,
+    skirtColor: `var(--surface-container-high)`,
+    detailColor: `var(--on-surface)`
+  },
+  {
+    name: `04 · G7X Flash Sequin`,
+    frames: `f531 – f606`,
+    vo: `“One more. Confidence up. Hit it.”`,
+    desc: `Đầm sequin đen lấp lánh bắt sáng đèn flash trực diện, ôm trọn đường cong đồng hồ cát thực tế.`,
+    torsoColor: `var(--surface-container-high)`,
+    skirtColor: `var(--background)`,
+    detailColor: `var(--holo-scan)`
+  }
+];
+
+const VARIANTS = {
+  master: {
+    tag: `BẢN CHUẨN // BASELINE TẬP 1`,
+    placement: `ĐỊNH DẠNG: 9:16 · 4:5 · 1:1 (~23s / 690f)`,
+    heading: `Master — Emma – Avery – Lucas (Tệp Nữ US Mid-size/Curvy)`,
+    change: `Bản chuẩn gốc thiết lập mức nền (Baseline) cho thông điệp tôn vinh vóc dáng thật trong trang phục tiệc lễ hội.`,
+    control: `Toàn bộ cấu trúc 4 Hồi, Avery dẫn dắt, cơ chế chụp ảnh gốc emma_bedroom_snapshot.png, màn hình trong suốt, mannequin 3D và Outro.`,
+    hypothesis: `Thiết lập ngưỡng chuẩn Hook Rate, CTR, IPM và CVR để làm mốc đối chiếu trực tiếp cho hai biến thể thử nghiệm.`
+  },
+  v1: {
+    tag: `VARIANT 1 // variant1_male.json`,
+    placement: `ĐỊNH DẠNG: 9:16 (1080 × 1920, ~23s)`,
+    heading: `Variant 1 — Đổi Nhân vật Chính sang Nam giới (Lucas) + 4 Outfit Tiệc Nam`,
+    change: `Đổi Emma sang Lucas (25 tuổi, vóc dáng thực tế bình thường, mặc hoodie xám) + 4 bộ đồ tiệc nam: Midnight Velvet Tuxedo, Holiday Tartan Blazer, Shearling Street Luxe và Metallic Party Jacket.`,
+    control: `Giữ nguyên 4 Hồi, nhịp dựng, Avery dẫn dắt (“No fake jawlines. No plastic filters. Stand up.”), ảnh chụp gốc lucas_bedroom_snapshot.png với dáng chống hông cau có, HUD trong suốt + mannequin 3D nam và Outro.`,
+    hypothesis: `Nếu đổi sang nhân vật nam và giữ nguyên dáng người thật qua 4 bộ vest tiệc, thì quảng cáo sẽ mở khóa tệp khách hàng nam US (18–34) ngại thử đồ cầu kỳ, giúp Scale tệp mới mà vẫn giữ CVR và tối ưu CPI.`
+  },
+  v2: {
+    tag: `VARIANT 2 // variant2_return_hook.json`,
+    placement: `ĐỊNH DẠNG: 9:16 (1080 × 1920, ~23s)`,
+    heading: `Variant 2 — Đổi Hình ảnh & VO phần Hook (f0–f75): Hành động Túi “RETURN”`,
+    change: `Chỉ tác động đúng Hồi 1A (Frames 0–75): Emma ngồi giữa 5–6 túi mua sắm & hóa đơn, cầm bộ outfit còn mác, nhướng mày nghi ngờ → gấp dứt khoát bỏ vào túi lớn dán nhãn “RETURN” → đẩy túi sang bên; canh lại VO khớp hành động.`,
+    control: `Giữ nguyên 100% Hồi 1B (Avery), Hồi 2 (cú chụp bất ngờ & chạm logo), Hồi 3 (4 outfit nữ trên ảnh gốc emma_bedroom_snapshot.png) và Hồi 4 (quán ăn + Outro).`,
+    hypothesis: `Nếu thay Hook tĩnh cảm xúc bằng hành động dứt khoát có điểm neo thị giác mạnh (“RETURN”), thì người xem nhận diện ngay nỗi đau “mua rồi trả” trong 2 giây đầu, tăng 3-Second Hook Rate, Thumb-stop Ratio, Hold Rate (>5s) và CTR.`
+  }
+};
+
+const RATIOS = {
+  overlay: {
+    kicker: `Chế độ: Chồng lớp 3 Vùng Cắt (Master Check)`,
+    desc: `Khung ngoài cùng là 9:16 (Reels/TikTok/Shorts). Đường nét đứt xanh là 4:5 (Meta Feed), khung vàng champagne ở giữa là lõi giao nhau 1:1 (Square). Mọi nhân vật, HUD và text đều nằm trọn trong lõi 1:1.`,
+    readout: `KHUNG HIỂN THỊ: ALL-3 OVERLAY`,
+    maskOpacity: 0,
+    show45: 1,
+    show11: 1
+  },
+  '916': {
+    kicker: `Tỷ lệ 9:16 Vertical (1080 × 1920 · TikTok / Reels / Shorts)`,
+    desc: `Hiển thị toàn bộ chiều cao phòng ngủ của Emma từ trần xuống sàn. Vùng trên và dưới cùng chừa khoảng thở cho UI nền tảng (username, caption, thanh tiến trình) mà không chạm vào nhân vật hay HUD.`,
+    readout: `KHUNG HIỂN THỊ: 9:16 (1080×1920)`,
+    maskOpacity: 0,
+    show45: 0.35,
+    show11: 0.35
+  },
+  '45': {
+    kicker: `Tỷ lệ 4:5 Feed (1080 × 1350 · Meta / IG Feed)`,
+    desc: `Cắt tràn viền trực tiếp hai mép trên/dưới của khung 9:16 để đạt 4:5 sắc nét. Tuyệt đối không chèn nền mờ hai bên; Emma, Avery, HUD và phụ đề vẫn cân đối hoàn hảo.`,
+    readout: `KHUNG HIỂN THỊ: 4:5 (1080×1350 FULL-BLEED)`,
+    maskOpacity: 0.78,
+    show45: 1,
+    show11: 0.4
+  },
+  '11': {
+    kicker: `Tỷ lệ 1:1 Square (1080 × 1080 · In-Feed / Profile Grid)`,
+    desc: `Lõi giao nhau trung tâm (Center Intersection): toàn bộ câu chuyện diễn xuất, 4 lần bấm ACCEPT, phụ đề và Ending Card đều gọn gàng trong 1080×1080 mà không bị mất chữ hay méo tỷ lệ.`,
+    readout: `KHUNG HIỂN THỊ: 1:1 (1080×1080 CORE)`,
+    maskOpacity: 0.92,
+    show45: 0.25,
+    show11: 1
+  }
+};
+
+let currentBeatIndex = 0;
+let currentOutfitIndex = 0;
+let mannequinAngle = 0;
+
+let appState = {
+  decision: `pending`,
+  checks: { market: false, script: false, variants: false, ratios: false },
+  note: ``,
+  timestamp: ``
+};
+
+function selectBeat(index) {
+  const beats = getBeats();
+  if (index < 0 || index >= beats.length) return;
+  currentBeatIndex = index;
+  const beat = beats[index];
+
+  for (let i = 0; i < beats.length; i++) {
+    const btn = document.getElementById(`tab-beat-${i}`);
+    if (btn) btn.classList.toggle(`is-active`, i === index);
+  }
+
+  const timeEl = document.getElementById(`beat-time`);
+  const framesEl = document.getElementById(`beat-frames`);
+  const titleEl = document.getElementById(`beat-title`);
+  const summaryEl = document.getElementById(`beat-summary`);
+  const speakerEl = document.getElementById(`beat-vo-speaker`);
+  const voEl = document.getElementById(`beat-vo-line`);
+  const actionEl = document.getElementById(`beat-action`);
+  const flowEl = document.getElementById(`beat-flow`);
+  const remotionEl = document.getElementById(`beat-remotion`);
+  const outfitCtrl = document.getElementById(`act3-outfit-controls`);
+
+  if (timeEl) timeEl.textContent = beat.time;
+  if (framesEl) framesEl.textContent = beat.frames;
+  if (titleEl) titleEl.textContent = beat.title;
+  if (summaryEl) summaryEl.textContent = beat.summary;
+  if (speakerEl) speakerEl.textContent = beat.speaker;
+  if (voEl) voEl.textContent = beat.vo;
+  if (actionEl) actionEl.textContent = beat.action;
+  if (flowEl) flowEl.textContent = beat.flow;
+  if (remotionEl) remotionEl.textContent = beat.remotion;
+  if (outfitCtrl) outfitCtrl.style.display = beat.showOutfitControls ? `block` : `none`;
+
+  updateHoloPreview(beat);
+}
+
+function updateHoloPreview(beat) {
+  const hudFrame = document.getElementById(`holo-hud-frame`);
+  const sceneTag = document.getElementById(`holo-scene-tag`);
+  const poseTag = document.getElementById(`holo-pose-tag`);
+  const subBar = document.getElementById(`holo-subtitle-bar`);
+  const outfitCounter = document.getElementById(`holo-outfit-counter`);
+  const dinerOverlay = document.getElementById(`diner-overlay`);
+  const outroOverlay = document.getElementById(`outro-overlay`);
+  const acceptBtn = document.getElementById(`holo-accept-btn`);
+
+  if (hudFrame) hudFrame.textContent = beat.frames;
+  const holoProgress = document.getElementById(`holo-progress-fill`);
+  if (holoProgress) {
+    const pct = Math.round(((currentBeatIndex + 1) / BEATS.length) * 100);
+    holoProgress.style.width = `${pct}%`;
+  }
+  if (sceneTag) sceneTag.textContent = beat.sceneTag;
+  if (poseTag) poseTag.textContent = beat.poseTag;
+  if (subBar) subBar.textContent = beat.sub;
+
+  if (dinerOverlay) dinerOverlay.setAttribute(`opacity`, beat.mode === `diner` || beat.mode === `outro` ? `1` : `0`);
+  if (outroOverlay) outroOverlay.setAttribute(`opacity`, beat.mode === `outro` ? `1` : `0`);
+
+  if (beat.mode === `hud-swap`) {
+    applyOutfitVisuals(currentOutfitIndex, false);
+    if (acceptBtn) {
+      acceptBtn.textContent = currentLang === `en`
+        ? `ACCEPT — NEXT LOOK (${currentOutfitIndex + 1}/4)`
+        : `ACCEPT — ĐỔI BỘ TIẾP THEO (${currentOutfitIndex + 1}/4)`;
+    }
+  } else {
+    resetToGreyHoodie();
+    if (outfitCounter) outfitCounter.textContent = beat.mode === `hud-open` ? `OUTFIT: 00/04` : `STAGE: ${beat.id}`;
+    if (acceptBtn) {
+      acceptBtn.textContent = currentLang === `en`
+        ? `ACCEPT — LAUNCH ACT 3 (TRY 4 LOOKS)`
+        : `ACCEPT — KÍCH HOẠT HỒI 3 (THỬ 4 BỘ ĐỒ)`;
+    }
+  }
+}
+
+function resetToGreyHoodie() {
+  const torso = document.getElementById(`emma-outfit-torso`);
+  const skirt = document.getElementById(`emma-outfit-skirt`);
+  const detail = document.getElementById(`emma-outfit-detail`);
+  if (torso) torso.setAttribute(`fill`, `var(--secondary)`);
+  if (skirt) skirt.setAttribute(`fill`, `var(--surface-container)`);
+  if (detail) detail.setAttribute(`stroke`, `var(--tertiary)`);
+}
+
+function selectOutfit(idx) {
+  if (idx < 0 || idx >= OUTFITS.length) return;
+  currentOutfitIndex = idx;
+  if (currentBeatIndex !== 5) {
+    selectBeat(5);
+  }
+  applyOutfitVisuals(idx, true);
+}
+
+function applyOutfitVisuals(idx, sweep) {
+  const outfits = getOutfits();
+  const outfit = outfits[idx];
+  for (let i = 0; i < outfits.length; i++) {
+    const chip = document.getElementById(`outfit-btn-${i}`);
+    if (chip) chip.classList.toggle(`is-active`, i === idx);
+  }
+
+  const torso = document.getElementById(`emma-outfit-torso`);
+  const skirt = document.getElementById(`emma-outfit-skirt`);
+  const detail = document.getElementById(`emma-outfit-detail`);
+  const outfitCounter = document.getElementById(`holo-outfit-counter`);
+  const subBar = document.getElementById(`holo-subtitle-bar`);
+  const hudFrame = document.getElementById(`holo-hud-frame`);
+  const acceptBtn = document.getElementById(`holo-accept-btn`);
+  const mannequinGroup = document.getElementById(`mannequin-wireframe`);
+
+  if (torso) torso.setAttribute(`fill`, outfit.torsoColor);
+  if (skirt) skirt.setAttribute(`fill`, outfit.skirtColor);
+  if (detail) detail.setAttribute(`stroke`, outfit.detailColor);
+  if (outfitCounter) outfitCounter.textContent = `${outfit.name}`;
+  if (subBar) subBar.textContent = `${outfit.vo} — ${outfit.desc}`;
+  if (hudFrame) hudFrame.textContent = `FRAMES ${outfit.frames}`;
+  if (acceptBtn) {
+    acceptBtn.textContent = currentLang === `en`
+      ? `ACCEPT — NEXT LOOK (${idx + 1}/4)`
+      : `ACCEPT — ĐỔI BỘ TIẾP THEO (${idx + 1}/4)`;
+  }
+
+  mannequinAngle = (mannequinAngle + 90) % 360;
+  if (mannequinGroup) {
+    const scaleX = idx % 2 === 0 ? 1 : 0.72;
+    mannequinGroup.setAttribute(`transform`, `translate(40, 0) scale(${scaleX}, 1) translate(-40, 0)`);
+  }
+
+  if (sweep) {
+    const scanline = document.getElementById(`holo-scanline`);
+    if (scanline) {
+      scanline.classList.remove(`is-sweeping`);
+      void scanline.offsetWidth;
+      scanline.classList.add(`is-sweeping`);
+    }
+  }
+}
+
+function triggerHoloSwap() {
+  if (currentBeatIndex !== 5) {
+    currentOutfitIndex = 0;
+    selectBeat(5);
+    applyOutfitVisuals(0, true);
+    return;
+  }
+  const nextIdx = (currentOutfitIndex + 1) % OUTFITS.length;
+  selectOutfit(nextIdx);
+}
+
+function prevBeat() {
+  selectBeat((currentBeatIndex - 1 + BEATS.length) % BEATS.length);
+}
+
+function nextBeat() {
+  selectBeat((currentBeatIndex + 1) % BEATS.length);
+}
+
+function selectVariant(key) {
+  const variants = getVariants();
+  const data = variants[key];
+  if (!data) return;
+  currentVariantKey = key;
+
+  const keys = [`master`, `v1`, `v2`];
+  for (let i = 0; i < keys.length; i++) {
+    const btn = document.getElementById(`var-btn-${keys[i]}`);
+    if (btn) btn.classList.toggle(`is-active`, keys[i] === key);
+  }
+
+  const tagEl = document.getElementById(`var-tag`);
+  const placeEl = document.getElementById(`var-placement`);
+  const headEl = document.getElementById(`var-heading`);
+  const changeEl = document.getElementById(`var-change`);
+  const ctrlEl = document.getElementById(`var-control`);
+  const hypEl = document.getElementById(`var-hypothesis`);
+
+  if (tagEl) tagEl.textContent = data.tag;
+  if (placeEl) placeEl.textContent = data.placement;
+  if (headEl) headEl.textContent = data.heading;
+  if (changeEl) changeEl.textContent = data.change;
+  if (ctrlEl) ctrlEl.textContent = data.control;
+  if (hypEl) hypEl.textContent = data.hypothesis;
+}
+
+function selectRatio(key) {
+  const ratios = getRatios();
+  const cfg = ratios[key];
+  if (!cfg) return;
+  currentRatioKey = key;
+
+  const keys = [`overlay`, `916`, `45`, `11`];
+  for (let i = 0; i < keys.length; i++) {
+    const btn = document.getElementById(`ratio-btn-${keys[i]}`);
+    if (btn) btn.classList.toggle(`is-active`, keys[i] === key);
+  }
+
+  const kicker = document.getElementById(`ratio-spec-kicker`);
+  const desc = document.getElementById(`ratio-spec-desc`);
+  const readout = document.getElementById(`ratio-dim-readout`);
+  const frame45 = document.getElementById(`frame-45`);
+  const frame11 = document.getElementById(`frame-11`);
+  const label45 = document.getElementById(`label-45`);
+  const label11 = document.getElementById(`label-11`);
+  const maskTop = document.getElementById(`mask-top`);
+  const maskBottom = document.getElementById(`mask-bottom`);
+
+  if (kicker) kicker.textContent = cfg.kicker;
+  if (desc) desc.textContent = cfg.desc;
+  if (readout) readout.textContent = cfg.readout;
+
+  if (frame45) frame45.setAttribute(`opacity`, String(cfg.show45));
+  if (label45) label45.setAttribute(`opacity`, String(cfg.show45));
+  if (frame11) frame11.setAttribute(`opacity`, String(cfg.show11));
+  if (label11) label11.setAttribute(`opacity`, String(cfg.show11));
+
+  if (maskTop && maskBottom) {
+    if (key === `11`) {
+      maskTop.setAttribute(`height`, `103`);
+      maskBottom.setAttribute(`y`, `375`);
+      maskBottom.setAttribute(`height`, `103`);
+    } else {
+      maskTop.setAttribute(`height`, `69`);
+      maskBottom.setAttribute(`y`, `409`);
+      maskBottom.setAttribute(`height`, `69`);
+    }
+    maskTop.setAttribute(`opacity`, String(cfg.maskOpacity));
+    maskBottom.setAttribute(`opacity`, String(cfg.maskOpacity));
+  }
+}
+
+function readCheckboxes() {
+  const m = document.getElementById(`chk-market`);
+  const s = document.getElementById(`chk-script`);
+  const v = document.getElementById(`chk-variants`);
+  const r = document.getElementById(`chk-ratios`);
+  return {
+    market: Boolean(m && m.checked),
+    script: Boolean(s && s.checked),
+    variants: Boolean(v && v.checked),
+    ratios: Boolean(r && r.checked)
+  };
+}
+
+async function persistAppState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // Safe fallback in isolated preview
+    }
+  }
+}
+
+function onChecklistChange() {
+  appState.checks = readCheckboxes();
+  persistAppState();
+}
+
+function onNoteInput() {
+  const noteEl = document.getElementById(`council-note-input`);
+  appState.note = noteEl ? noteEl.value : ``;
+  persistAppState();
+}
+
+function renderApprovalUI() {
+  const topPill = document.getElementById(`top-gate-pill`);
+  const topText = document.getElementById(`top-gate-text`);
+  const banner = document.getElementById(`gate-status-banner`);
+  const acceptBtn = document.getElementById(`btn-council-accept`);
+
+  const m = document.getElementById(`chk-market`);
+  const s = document.getElementById(`chk-script`);
+  const v = document.getElementById(`chk-variants`);
+  const r = document.getElementById(`chk-ratios`);
+  const noteEl = document.getElementById(`council-note-input`);
+
+  if (m) m.checked = Boolean(appState.checks.market);
+  if (s) s.checked = Boolean(appState.checks.script);
+  if (v) v.checked = Boolean(appState.checks.variants);
+  if (r) r.checked = Boolean(appState.checks.ratios);
+  if (noteEl && noteEl.value !== appState.note) noteEl.value = appState.note || ``;
+
+  if (!topPill || !topText || !banner) return;
+
+  topPill.classList.remove(`is-approved`, `is-revision`);
+  banner.classList.remove(`is-approved`, `is-revision`);
+
+  if (appState.decision === `approved`) {
+    topPill.classList.add(`is-approved`);
+    topText.textContent = currentLang === `en`
+      ? `Approved · Pipeline Unlocked`
+      : `Đã phê duyệt · Pipeline đã mở khóa`;
+    banner.classList.add(`is-approved`);
+    banner.textContent = currentLang === `en`
+      ? `APPROVED BY SKYLINK LAB BOARD (${appState.timestamp || `2026`}) — Google Flow & Remotion queues are unlocked. Ready to render Episode 1 Master (9:16, 4:5, 1:1) and Variants 1–2.`
+      : `ĐÃ PHÊ DUYỆT BỞI HỘI ĐỒNG SKYLINK LAB (${appState.timestamp || `2026`}) — Hàng đợi Google Flow & Remotion đã được mở khóa. Có thể tiến hành render Master Tập 1 (9:16, 4:5, 1:1) và Variant 1–2.`;
+    if (acceptBtn) {
+      acceptBtn.textContent = currentLang === `en`
+        ? `ACCEPTED · PIPELINE GREENLIT`
+        : `ĐÃ ACCEPT · PIPELINE ĐANG MỞ KHÓA`;
+    }
+  } else if (appState.decision === `revision`) {
+    topPill.classList.add(`is-revision`);
+    topText.textContent = currentLang === `en`
+      ? `Render Locked · Revisions Requested`
+      : `Giữ khóa Render · Yêu cầu chỉnh sửa`;
+    banner.classList.add(`is-revision`);
+    banner.textContent = currentLang === `en`
+      ? `REVISIONS REQUESTED (${appState.timestamp || `2026`}) — Render pipeline remains locked at zero GPU spend. Review Board notes before re-submitting.`
+      : `YÊU CẦU CHỈNH SỬA (${appState.timestamp || `2026`}) — Tiến trình render tiếp tục bị khóa để bảo toàn tài nguyên. Vui lòng xem ghi chú Hội đồng trước khi chạy lại cổng duyệt.`;
+    if (acceptBtn) {
+      acceptBtn.textContent = currentLang === `en`
+        ? `ACCEPT & GREENLIGHT PRODUCTION`
+        : `ACCEPT — Phê duyệt chạy Kịch bản & Mở khóa Render`;
+    }
+  } else {
+    topText.textContent = currentLang === `en`
+      ? `Pending Board · Render Locked`
+      : `Chờ duyệt · Render đang khóa`;
+    banner.textContent = currentLang === `en`
+      ? `CURRENT STATUS: PENDING BOARD APPROVAL — Google Flow & Remotion render queues are locked (0 GPU spend). Review the 4 items above and tap ACCEPT.`
+      : `TRẠNG THÁI HIỆN TẠI: CHỜ HỘI ĐỒNG DUYỆT — Tiến trình render Google Flow & Remotion đang khóa (0 tài nguyên tiêu thụ). Hãy kiểm tra 4 hạng mục trên và bấm ACCEPT.`;
+    if (acceptBtn) {
+      acceptBtn.textContent = currentLang === `en`
+        ? `ACCEPT & GREENLIGHT PRODUCTION`
+        : `ACCEPT — Phê duyệt chạy Kịch bản & Mở khóa Render`;
+    }
+  }
+}
+
+function renderApprovalModalContent() {
+  const kicker = document.getElementById(`modal-kicker`);
+  const title = document.getElementById(`approval-modal-title`);
+  const body = document.getElementById(`modal-body`);
+  const meta = document.getElementById(`modal-meta`);
+  const btnExport = document.getElementById(`modal-btn-export`);
+  const btnClose = document.getElementById(`modal-btn-close`);
+  const ts = appState.timestamp || new Date().toLocaleString(currentLang === `en` ? `en-US` : `vi-VN`);
+
+  if (currentLang === `en`) {
+    if (kicker) kicker.textContent = `PIPELINE GREENLIT · ACCEPT CONFIRMED`;
+    if (title) title.textContent = `Step 1 Approved by the Board`;
+    if (body) body.textContent = `Avery has the greenlight. Google Flow clean plates and Remotion batch renders (9:16, 4:5, 1:1 + Variants 1–2) are cleared to roll.`;
+    if (meta) {
+      meta.innerHTML = [
+        `<div>DECISION: ACCEPT &amp; GREENLIGHT PRODUCTION</div>`,
+        `<div>TIMESTAMP: ${ts}</div>`,
+        `<div>CHECKLIST: 4 / 4 SPECS LOCKED</div>`
+      ].join(``);
+    }
+    if (btnExport) btnExport.textContent = `Export Approval Record (.txt)`;
+    if (btnClose) btnClose.textContent = `Close`;
+  } else {
+    if (kicker) kicker.textContent = `PIPELINE ĐÃ MỞ KHÓA · XÁC NHẬN ACCEPT`;
+    if (title) title.textContent = `Hội đồng đã phê duyệt Bước 1`;
+    if (body) body.textContent = `Avery đã nhận lệnh ACCEPT. Hàng đợi Google Flow Clean Plates và tiến trình render Remotion (9:16, 4:5, 1:1 + Variant 1–2) đã sẵn sàng khởi chạy.`;
+    if (meta) {
+      meta.innerHTML = [
+        `<div>QUYẾT ĐỊNH: ACCEPT — MỞ KHÓA RENDER</div>`,
+        `<div>THỜI GIAN: ${ts}</div>`,
+        `<div>HẠNG MỤC KHÓA: 4 / 4 ĐẠT CHUẨN</div>`
+      ].join(``);
+    }
+    if (btnExport) btnExport.textContent = `Xuất Biên bản Duyệt (.txt)`;
+    if (btnClose) btnClose.textContent = `Đóng thông báo`;
+  }
+}
+
+function openApprovalModal() {
+  renderApprovalModalContent();
+  const backdrop = document.getElementById(`approval-modal-backdrop`);
+  if (backdrop) backdrop.classList.add(`is-open`);
+}
+
+function closeApprovalModal() {
+  const backdrop = document.getElementById(`approval-modal-backdrop`);
+  if (backdrop) backdrop.classList.remove(`is-open`);
+}
+
+function approvePipeline() {
+  const m = document.getElementById(`chk-market`);
+  const s = document.getElementById(`chk-script`);
+  const v = document.getElementById(`chk-variants`);
+  const r = document.getElementById(`chk-ratios`);
+  if (m) m.checked = true;
+  if (s) s.checked = true;
+  if (v) v.checked = true;
+  if (r) r.checked = true;
+
+  appState.checks = { market: true, script: true, variants: true, ratios: true };
+  appState.decision = `approved`;
+  appState.timestamp = new Date().toLocaleString(currentLang === `en` ? `en-US` : `vi-VN`);
+  const noteEl = document.getElementById(`council-note-input`);
+  appState.note = noteEl ? noteEl.value : ``;
+
+  renderApprovalUI();
+  persistAppState();
+  openApprovalModal();
+}
+
+function requestRevision() {
+  appState.checks = readCheckboxes();
+  appState.decision = `revision`;
+  appState.timestamp = new Date().toLocaleString(currentLang === `en` ? `en-US` : `vi-VN`);
+  const noteEl = document.getElementById(`council-note-input`);
+  appState.note = noteEl ? noteEl.value : ``;
+
+  renderApprovalUI();
+  persistAppState();
+}
+
+function exportApprovalRecord() {
+  const statusMap = {
+    approved: `APPROVED (GREENLIT FOR RENDER)`,
+    revision: `HOLD / REVISION REQUESTED (RENDER LOCKED)`,
+    pending: `PENDING REVIEW (RENDER LOCKED)`
+  };
+  const isEn = currentLang === `en`;
+  const content = isEn ? [
+    `MAGICSWAP x SKYLINK LAB — STEP 1 & EPISODE 1 APPROVAL RECORD`,
+    `Timestamp: ${appState.timestamp || new Date().toLocaleString(`en-US`)}`,
+    `Gate Status: ${statusMap[appState.decision] || statusMap.pending}`,
+    ``,
+    `[4-POINT CHECKLIST]`,
+    `- US Market Audit & 4 Competitors (CapCut, Canva, Picsart, Remini): ${appState.checks.market ? `APPROVED` : `PENDING`}`,
+    `- Episode 1 Script (4 Acts 23s + Pixel Lock emma_bedroom_snapshot.png): ${appState.checks.script ? `APPROVED` : `PENDING`}`,
+    `- Single-Variable A/B Matrix (Variant 1 Male + Variant 2 Return Hook): ${appState.checks.variants ? `APPROVED` : `PENDING`}`,
+    `- Multi-Ratio 9:16, 4:5, 1:1 (Full-Bleed Center Crop, 0 Blurred Sidebars): ${appState.checks.ratios ? `APPROVED` : `PENDING`}`,
+    ``,
+    `[BOARD NOTES]`,
+    appState.note ? appState.note : `(No additional directives)`
+  ].join(`\n`) : [
+    `MAGICSWAP x SKYLINK LAB — BIEN BAN PHE DUYET BUOC 1 & TAP 1`,
+    `Thoi gian: ${appState.timestamp || new Date().toLocaleString(`vi-VN`)}`,
+    `Trang thai cong duyet: ${statusMap[appState.decision] || statusMap.pending}`,
+    ``,
+    `[KIEM TRA 4 HANG MUC]`,
+    `- Thi truong My & 4 Doi thu (CapCut, Canva, Picsart, Remini): ${appState.checks.market ? `DAT` : `CHUA CHECK`}`,
+    `- Kich ban Tap 1 (4 Hoi 23s + Pixel Lock emma_bedroom_snapshot.png): ${appState.checks.script ? `DAT` : `CHUA CHECK`}`,
+    `- Ma tran A/B Testing (Variant 1 Male + Variant 2 Return Hook): ${appState.checks.variants ? `DAT` : `CHUA CHECK`}`,
+    `- Chuan Da ty le 9:16, 4:5, 1:1 (Cat tran vien trung tam, 0 nen mo): ${appState.checks.ratios ? `DAT` : `CHUA CHECK`}`,
+    ``,
+    `[GHI CHU HOI DONG]`,
+    appState.note ? appState.note : `(Khong co ghi chu bo sung)`
+  ].join(`\n`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: isEn ? `magicswap_skylink_approval_step1_en.txt` : `magicswap_skylink_approval_buoc1.txt`
+    });
+  } else {
+    const banner = document.getElementById(`gate-status-banner`);
+    if (banner) banner.textContent = (isEn ? `Approval record ready:\n` : `Biên bản sẵn sàng:\n`) + content;
+  }
+}
+
+async function initApp() {
+  captureOriginalViDom();
+  const initialLang = resolveInitialLang();
+  setLanguage(initialLang, false);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = {
+          decision: saved.decision || `pending`,
+          checks: saved.checks || { market: false, script: false, variants: false, ratios: false },
+          note: saved.note || ``,
+          timestamp: saved.timestamp || ``
+        };
+      }
+    } catch (e) {
+      // Ignore load error and use default empty state
+    }
+  }
+
+  renderApprovalUI();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+function updatePageProgress() {
+  const fill = document.getElementById(`page-progress-fill`);
+  if (!fill) return;
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+  fill.style.width = `${pct}%`;
+}
+
+document.addEventListener(`DOMContentLoaded`, () => {
+  initApp();
+  updatePageProgress();
+  window.addEventListener(`scroll`, updatePageProgress, { passive: true });
+});
+</script>
+</body>
+</html>
