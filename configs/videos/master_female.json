@@ -1,0 +1,49 @@
+{
+  "id": "master_female",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "durationInFrames": 690,
+  "hook": {
+    "type": "ugc_talking",
+    "videoPlateUrl": "raw_ai/hooks/ugc_talking_female.mp4",
+    "scriptLine": "Stop buying holiday outfits you'll only wear once.",
+    "audioUrl": "sfx/hook_voiceover_female.mp3"
+  },
+  "workflow": {
+    "appUiMockupUrl": "raw_ai/ui_mockups/phone_flow_screen.png",
+    "selfieAssetUrl": "raw_ai/female_tryon/selfie_base.png",
+    "selectedTemplateName": "Holiday Gala Red Carpet"
+  },
+  "lookbook": [
+    {
+      "outfitName": "Deep Red Velvet Gown",
+      "plateUrl": "raw_ai/female_tryon/outfit_01_deep_red.png",
+      "poseDescription": "Elegance turn against warm ambient chandelier lighting",
+      "subtitleText": "Look 1: Deep Red Velvet Gown"
+    },
+    {
+      "outfitName": "Crimson Tweed Set",
+      "plateUrl": "raw_ai/female_tryon/outfit_02_crimson_tweed.png",
+      "poseDescription": "Chic cocktail pose with sparkling glass",
+      "subtitleText": "Look 2: Crimson Tweed Party Set"
+    },
+    {
+      "outfitName": "Polka Dot Retro Silk",
+      "plateUrl": "raw_ai/female_tryon/outfit_03_polka_dot.png",
+      "poseDescription": "Playful spin with holiday bokeh background",
+      "subtitleText": "Look 3: Polka Dot Retro Silk"
+    },
+    {
+      "outfitName": "G7X Flash Night Fit",
+      "plateUrl": "raw_ai/female_tryon/outfit_04_g7x_flash.png",
+      "poseDescription": "Direct flash candid snapshot look",
+      "subtitleText": "Look 4: G7X Flash Party Sensation"
+    }
+  ],
+  "outro": {
+    "appName": "MagicSwap",
+    "tagline": "AI PHOTO & VIDEO GENERATOR",
+    "overlayOpacity": 0.8,
+    "brandColor": "#5322FF"
+  }
+}

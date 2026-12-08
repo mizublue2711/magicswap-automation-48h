@@ -1,0 +1,30 @@
+{
+  "name": "magicswap-automation-48h",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic Fortress × Dual-Track Automation Pipeline for MagicSwap Ads & Graphics",
+  "scripts": {
+    "validate": "tsx scripts/validate_configs.ts",
+    "qa:assets": "python3 scripts/qa_asset_auditor.py",
+    "render:videos": "bash scripts/render_all_videos.sh",
+    "render:graphics": "bash scripts/render_all_graphics.sh",
+    "package": "bash scripts/package_deliverables.sh",
+    "build": "remotion bundle",
+    "preview": "remotion preview"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.260",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.260",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
+

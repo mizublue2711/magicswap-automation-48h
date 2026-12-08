@@ -1,0 +1,49 @@
+{
+  "id": "variant1_male",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "durationInFrames": 690,
+  "hook": {
+    "type": "ugc_talking",
+    "videoPlateUrl": "raw_ai/hooks/ugc_talking_male.mp4",
+    "scriptLine": "You don't need to drop $500 on holiday party suits.",
+    "audioUrl": "sfx/hook_voiceover_male.mp3"
+  },
+  "workflow": {
+    "appUiMockupUrl": "raw_ai/ui_mockups/phone_flow_screen.png",
+    "selfieAssetUrl": "raw_ai/male_tryon/selfie_base_male.png",
+    "selectedTemplateName": "Black Tie & Velvet"
+  },
+  "lookbook": [
+    {
+      "outfitName": "Midnight Velvet Tuxedo",
+      "plateUrl": "raw_ai/male_tryon/outfit_01_velvet_tux.png",
+      "poseDescription": "Confident posture with cufflink adjust",
+      "subtitleText": "Look 1: Midnight Velvet Tuxedo"
+    },
+    {
+      "outfitName": "Winter Cashmere Overcoat",
+      "plateUrl": "raw_ai/male_tryon/outfit_02_cashmere_overcoat.png",
+      "poseDescription": "City street winter evening lights",
+      "subtitleText": "Look 2: Camel Cashmere & Turtleneck"
+    },
+    {
+      "outfitName": "Emerald Satin Blazer",
+      "plateUrl": "raw_ai/male_tryon/outfit_03_emerald_blazer.png",
+      "poseDescription": "Cocktail lounge holiday setting",
+      "subtitleText": "Look 3: Emerald Satin Statement Blazer"
+    },
+    {
+      "outfitName": "Smart Casual Festive Knit",
+      "plateUrl": "raw_ai/male_tryon/outfit_04_festive_knit.png",
+      "poseDescription": "Warm fireside candid smile",
+      "subtitleText": "Look 4: Fireside Cashmere Casual"
+    }
+  ],
+  "outro": {
+    "appName": "MagicSwap",
+    "tagline": "AI PHOTO & VIDEO GENERATOR",
+    "overlayOpacity": 0.8,
+    "brandColor": "#5322FF"
+  }
+}

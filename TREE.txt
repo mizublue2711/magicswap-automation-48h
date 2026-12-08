@@ -1,0 +1,90 @@
+# ==============================================================================
+# SỔ HỘ KHẨU DỰ ÁN (CANONICAL PROJECT REPO TREE)
+# File này được sinh tự động bởi scripts/generate_repo_tree.py
+# Mọi file/folder được phép tồn tại đều phải có tên trong sổ hộ khẩu này.
+# ==============================================================================
+
+├── assets/
+│   └── avery-portrait.png
+├── configs/
+│   ├── graphics/
+│   │   ├── aso_header.json
+│   │   └── ig_carousel.json
+│   ├── schemas/
+│   │   ├── GraphicProps.schema.ts
+│   │   └── VideoProps.schema.ts
+│   └── videos/
+│       ├── master_female.json
+│       ├── variant1_male.json
+│       └── variant2_return_hook.json
+├── docs/
+│   ├── APP_PERFORMANCE_AUDIT.md
+│   ├── MagicSwap_Test.jam
+│   ├── MagicSwap_Test.pdf
+│   ├── skylink_labs_brand_book_by_pomelli.pdf
+│   ├── TESTING_STRATEGY.md
+│   └── WORKFLOW.md
+├── public/
+│   ├── assets/
+│   │   └── avery-portrait.png
+│   ├── brand/
+│   │   ├── .gitkeep
+│   │   └── magic swap logo.jpeg
+│   ├── raw_ai/
+│   │   ├── female_tryon/
+│   │   │   ├── .gitkeep
+│   │   │   ├── Emma full body.png
+│   │   │   └── Emma portrait.png
+│   │   ├── hooks/
+│   │   │   └── .gitkeep
+│   │   ├── male_tryon/
+│   │   │   ├── .gitkeep
+│   │   │   ├── Avery full body.png
+│   │   │   └── Avery portrait.png
+│   │   └── ui_mockups/
+│   │       └── .gitkeep
+│   └── sfx/
+│       └── .gitkeep
+├── scripts/
+│   ├── generate_repo_tree.py
+│   ├── package_deliverables.sh
+│   ├── qa_asset_auditor.py
+│   ├── render_all_graphics.sh
+│   ├── render_all_videos.sh
+│   └── validate_configs.ts
+├── src/
+│   ├── graphic/
+│   │   ├── compositions/
+│   │   │   ├── AsoStoreHeader.tsx
+│   │   │   └── InstagramCarousel.tsx
+│   │   └── slides/
+│   │       ├── SlideCover.tsx
+│   │       ├── SlideOutfit.tsx
+│   │       └── SlideOutro.tsx
+│   ├── shared/
+│   │   ├── tokens/
+│   │   │   ├── colors.ts
+│   │   │   └── motion.ts
+│   │   ├── ui/
+│   │   │   ├── AppPhoneMockup.tsx
+│   │   │   ├── DynamicSubtitle.tsx
+│   │   │   └── StoreBadges.tsx
+│   │   └── utils/
+│   │       └── safeZones.ts
+│   ├── video/
+│   │   ├── compositions/
+│   │   │   └── MasterCommercial.tsx
+│   │   └── sequences/
+│   │       ├── 01_HookScene.tsx
+│   │       ├── 02_UIWorkflowScene.tsx
+│   │       ├── 03_LookbookScene.tsx
+│   │       └── 04_OutroScene.tsx
+│   ├── index.ts
+│   └── Root.tsx
+├── AGENT.md
+├── package-lock.json
+├── package.json
+├── remotion.config.ts
+├── Skylink_Labs_—_MagicSwap_Pitch___Script_Approval_Portal_(A.html
+├── STATE.json
+└── tsconfig.json

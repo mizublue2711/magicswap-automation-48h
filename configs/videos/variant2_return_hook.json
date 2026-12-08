@@ -1,0 +1,49 @@
+{
+  "id": "variant2_return_hook",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "durationInFrames": 690,
+  "hook": {
+    "type": "return_bags",
+    "videoPlateUrl": "raw_ai/hooks/return_bags_piles.mp4",
+    "scriptLine": "POV: Returning 14 dresses because they looked awful in person.",
+    "audioUrl": "sfx/hook_voiceover_return.mp3"
+  },
+  "workflow": {
+    "appUiMockupUrl": "raw_ai/ui_mockups/phone_flow_screen.png",
+    "selfieAssetUrl": "raw_ai/female_tryon/selfie_base.png",
+    "selectedTemplateName": "Virtual Fit Engine"
+  },
+  "lookbook": [
+    {
+      "outfitName": "Deep Red Velvet Gown",
+      "plateUrl": "raw_ai/female_tryon/outfit_01_deep_red.png",
+      "poseDescription": "Flawless real drape preview",
+      "subtitleText": "Fit 1: Try on Red Velvet before buying"
+    },
+    {
+      "outfitName": "Crimson Tweed Set",
+      "plateUrl": "raw_ai/female_tryon/outfit_02_crimson_tweed.png",
+      "poseDescription": "Structured fit preview in 3 seconds",
+      "subtitleText": "Fit 2: Crimson Tweed Party Set"
+    },
+    {
+      "outfitName": "Polka Dot Retro Silk",
+      "plateUrl": "raw_ai/female_tryon/outfit_03_polka_dot.png",
+      "poseDescription": "Drape & motion check",
+      "subtitleText": "Fit 3: Retro Polka Dot Silk"
+    },
+    {
+      "outfitName": "G7X Flash Night Fit",
+      "plateUrl": "raw_ai/female_tryon/outfit_04_g7x_flash.png",
+      "poseDescription": "High contrast night lighting check",
+      "subtitleText": "Fit 4: G7X Party Fit Preview"
+    }
+  ],
+  "outro": {
+    "appName": "MagicSwap",
+    "tagline": "AI PHOTO & VIDEO GENERATOR",
+    "overlayOpacity": 0.8,
+    "brandColor": "#5322FF"
+  }
+}

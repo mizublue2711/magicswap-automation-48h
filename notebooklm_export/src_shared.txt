@@ -1,0 +1,391 @@
+
+========================================
+FILE: ./src/shared/tokens/colors.ts
+========================================
+
+export const BRAND_COLORS = {
+  primary: '#5322FF',
+  primaryDark: '#3A14BF',
+  primaryLight: '#784DFF',
+  darkObsidian: '#0B0D13',
+  obsidianCard: '#151821',
+  obsidianBorder: '#232838',
+  holidayVermillion: '#E5243B',
+  holidayGold: '#F3B755',
+  textLight: '#F7F8FA',
+  textMuted: '#9CA3AF',
+  textDim: '#64748B',
+  accentGreen: '#10B981',
+} as const;
+
+export type BrandColorKey = keyof typeof BRAND_COLORS;
+
+========================================
+FILE: ./src/shared/tokens/motion.ts
+========================================
+
+import { SpringConfig } from 'remotion';
+
+export const MOTION_PRESETS = {
+  // Smooth spring for screen transitions & cards
+  gentle: {
+    damping: 18,
+    mass: 0.8,
+    stiffness: 85,
+    overshootClamping: false,
+  } satisfies SpringConfig,
+
+  // Snappy spring for UI clicks, taps, and badges
+  snappy: {
+    damping: 14,
+    mass: 0.5,
+    stiffness: 140,
+    overshootClamping: false,
+  } satisfies SpringConfig,
+
+  // Heavy spring for high-impact hook intros and final logos
+  punchy: {
+    damping: 12,
+    mass: 1.0,
+    stiffness: 120,
+    overshootClamping: false,
+  } satisfies SpringConfig,
+
+  // Strict linear / clamped feel for progressive reveals
+  controlled: {
+    damping: 24,
+    mass: 1.0,
+    stiffness: 100,
+    overshootClamping: true,
+  } satisfies SpringConfig,
+} as const;
+
+========================================
+FILE: ./src/shared/ui/AppPhoneMockup.tsx
+========================================
+
+import React from 'react';
+import { interpolate, useCurrentFrame, Img, staticFile } from 'remotion';
+
+interface AppPhoneMockupProps {
+  screenAssetUrl: string;
+  templateName?: string;
+  glowColor?: string;
+}
+
+export const AppPhoneMockup: React.FC<AppPhoneMockupProps> = ({
+  screenAssetUrl,
+  templateName,
+  glowColor = '#5322FF',
+}) => {
+  const frame = useCurrentFrame();
+
+  const floatY = interpolate(Math.sin(frame / 15), [-1, 1], [-8, 8]);
+  const glowOpacity = interpolate(Math.sin(frame / 20), [-1, 1], [0.35, 0.65]);
+
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: 320,
+        height: 640,
+        borderRadius: 48,
+        padding: 12,
+        background: 'linear-gradient(145deg, #2D3142, #111319)',
+        boxShadow: `0 24px 60px rgba(0,0,0,0.6), 0 0 50px ${glowColor}${Math.round(
+          glowOpacity * 255
+        ).toString(16).padStart(2, '0')}`,
+        transform: `translateY(${floatY}px)`,
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      {/* Notch / Dynamic Island */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 18,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 90,
+          height: 20,
+          backgroundColor: '#000000',
+          borderRadius: 20,
+          zIndex: 10,
+        }}
+      />
+
+      {/* Screen Frame */}
+      <div
+        style={{
+          flex: 1,
+          borderRadius: 38,
+          overflow: 'hidden',
+          backgroundColor: '#0B0D13',
+          position: 'relative',
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
+        <Img
+          src={staticFile(screenAssetUrl)}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+          }}
+          onError={(e) => {
+            // Fallback placeholder display if asset is pending ingestion
+            (e.currentTarget as HTMLElement).style.display = 'none';
+          }}
+        />
+
+        {/* Fallback Mock UI header/body */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            padding: '40px 16px 20px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            background: 'linear-gradient(180deg, rgba(11,13,19,0.2) 0%, rgba(11,13,19,0.85) 100%)',
+            pointerEvents: 'none',
+          }}
+        >
+          <div style={{ color: '#F7F8FA', fontSize: 13, fontWeight: 700, letterSpacing: 0.5 }}>
+            MAGIC SWAP STUDIO
+          </div>
+          {templateName && (
+            <div
+              style={{
+                backgroundColor: 'rgba(83, 34, 255, 0.35)',
+                border: '1px solid rgba(83, 34, 255, 0.7)',
+                backdropFilter: 'blur(8px)',
+                borderRadius: 12,
+                padding: '8px 12px',
+                color: '#FFFFFF',
+                fontSize: 12,
+                fontWeight: 600,
+              }}
+            >
+              Preset: {templateName}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+========================================
+FILE: ./src/shared/ui/DynamicSubtitle.tsx
+========================================
+
+import React from 'react';
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { MOTION_PRESETS } from '../tokens/motion';
+
+interface DynamicSubtitleProps {
+  text: string;
+  startFrame?: number;
+  highlightColor?: string;
+  fontSize?: number;
+}
+
+export const DynamicSubtitle: React.FC<DynamicSubtitleProps> = ({
+  text,
+  startFrame = 0,
+  highlightColor = '#F3B755',
+  fontSize = 32,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const words = text.split(' ');
+  const elapsed = Math.max(0, frame - startFrame);
+  const wordsPerSecond = 3.2;
+  const currentWordIndex = Math.min(
+    words.length - 1,
+    Math.floor((elapsed / fps) * wordsPerSecond)
+  );
+
+  const containerSpring = spring({
+    frame: elapsed,
+    fps,
+    config: MOTION_PRESETS.snappy,
+  });
+
+  const opacity = interpolate(elapsed, [0, 6], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        gap: '8px 10px',
+        padding: '12px 24px',
+        borderRadius: 16,
+        backgroundColor: 'rgba(11, 13, 19, 0.75)',
+        backdropFilter: 'blur(10px)',
+        border: '1px solid rgba(255, 255, 255, 0.12)',
+        maxWidth: '85%',
+        margin: '0 auto',
+        opacity,
+        transform: `scale(${interpolate(containerSpring, [0, 1], [0.94, 1])})`,
+      }}
+    >
+      {words.map((word, idx) => {
+        const isCurrent = idx === currentWordIndex;
+        const isPast = idx < currentWordIndex;
+
+        return (
+          <span
+            key={`${word}-${idx}`}
+            style={{
+              fontSize,
+              fontWeight: 800,
+              fontFamily: 'system-ui, -apple-system, sans-serif',
+              letterSpacing: '-0.02em',
+              color: isCurrent
+                ? highlightColor
+                : isPast
+                ? '#FFFFFF'
+                : 'rgba(255, 255, 255, 0.5)',
+              transform: isCurrent ? 'scale(1.08)' : 'scale(1)',
+              transition: 'color 0.1s ease',
+              textShadow: isCurrent ? `0 0 16px ${highlightColor}88` : 'none',
+              display: 'inline-block',
+            }}
+          >
+            {word}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+========================================
+FILE: ./src/shared/ui/StoreBadges.tsx
+========================================
+
+import React from 'react';
+import { Img, staticFile } from 'remotion';
+
+interface StoreBadgesProps {
+  appStoreUrl?: string;
+  googlePlayUrl?: string;
+  badgeHeight?: number;
+}
+
+export const StoreBadges: React.FC<StoreBadgesProps> = ({
+  appStoreUrl = 'brand/badge_app_store.svg',
+  googlePlayUrl = 'brand/badge_google_play.svg',
+  badgeHeight = 44,
+}) => {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 16,
+      }}
+    >
+      <div
+        style={{
+          height: badgeHeight,
+          borderRadius: 8,
+          overflow: 'hidden',
+          backgroundColor: '#000000',
+          border: '1px solid rgba(255,255,255,0.2)',
+          display: 'flex',
+          alignItems: 'center',
+          padding: '0 14px',
+        }}
+      >
+        <Img
+          src={staticFile(appStoreUrl)}
+          style={{ height: badgeHeight * 0.65, objectFit: 'contain' }}
+          onError={(e) => {
+            (e.currentTarget as HTMLElement).style.display = 'none';
+          }}
+        />
+        <span style={{ color: '#FFFFFF', fontSize: 13, fontWeight: 600, marginLeft: 6 }}>
+          App Store
+        </span>
+      </div>
+
+      <div
+        style={{
+          height: badgeHeight,
+          borderRadius: 8,
+          overflow: 'hidden',
+          backgroundColor: '#000000',
+          border: '1px solid rgba(255,255,255,0.2)',
+          display: 'flex',
+          alignItems: 'center',
+          padding: '0 14px',
+        }}
+      >
+        <Img
+          src={staticFile(googlePlayUrl)}
+          style={{ height: badgeHeight * 0.65, objectFit: 'contain' }}
+          onError={(e) => {
+            (e.currentTarget as HTMLElement).style.display = 'none';
+          }}
+        />
+        <span style={{ color: '#FFFFFF', fontSize: 13, fontWeight: 600, marginLeft: 6 }}>
+          Google Play
+        </span>
+      </div>
+    </div>
+  );
+};
+
+========================================
+FILE: ./src/shared/utils/safeZones.ts
+========================================
+
+export type AspectRatio = '9:16' | '4:5' | '1:1';
+
+export interface SafeZonePadding {
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+}
+
+export const getSafeZone = (ratio: AspectRatio, width: number, height: number): SafeZonePadding => {
+  switch (ratio) {
+    case '9:16':
+      // TikTok/Reels HUD safe area (avoid right buttons & bottom caption/audio)
+      return {
+        top: Math.round(height * 0.08),    // Above iOS camera punch / notch
+        bottom: Math.round(height * 0.20), // Above comment/caption/dock
+        left: Math.round(width * 0.07),
+        right: Math.round(width * 0.16),   // Clear right-side like/share buttons
+      };
+    case '4:5':
+      // Instagram Feed Portrait safe area
+      return {
+        top: Math.round(height * 0.05),
+        bottom: Math.round(height * 0.08),
+        left: Math.round(width * 0.06),
+        right: Math.round(width * 0.06),
+      };
+    case '1:1':
+      // Square Feed standard safe area
+      return {
+        top: Math.round(height * 0.06),
+        bottom: Math.round(height * 0.06),
+        left: Math.round(width * 0.06),
+        right: Math.round(width * 0.06),
+      };
+  }
+};

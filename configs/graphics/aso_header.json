@@ -1,0 +1,19 @@
+{
+  "width": 3840,
+  "height": 1646,
+  "title": "MagicSwap: AI Photo & Video Studio",
+  "subtitle": "Virtual Try-On, Relighting & Instant Pro Enhancements",
+  "brandColor": "#5322FF",
+  "featureBadges": [
+    "AI Hair Salon",
+    "AI Video",
+    "AI Lighting",
+    "Remove Object",
+    "Restore Image"
+  ],
+  "heroMockupUrl": "brand/aso_hero_triple_phone.png",
+  "badgeUrls": {
+    "appStore": "brand/badge_app_store.svg",
+    "googlePlay": "brand/badge_google_play.svg"
+  }
+}

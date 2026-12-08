@@ -1,0 +1,103 @@
+
+========================================
+FILE: ./configs/graphics/aso_header.json
+========================================
+
+{
+  "width": 3840,
+  "height": 1646,
+  "title": "MagicSwap: AI Photo & Video Studio",
+  "subtitle": "Virtual Try-On, Relighting & Instant Pro Enhancements",
+  "brandColor": "#5322FF",
+  "featureBadges": [
+    "AI Hair Salon",
+    "AI Video",
+    "AI Lighting",
+    "Remove Object",
+    "Restore Image"
+  ],
+  "heroMockupUrl": "brand/aso_hero_triple_phone.png",
+  "badgeUrls": {
+    "appStore": "brand/badge_app_store.svg",
+    "googlePlay": "brand/badge_google_play.svg"
+  }
+}
+
+========================================
+FILE: ./configs/graphics/ig_carousel.json
+========================================
+
+{
+  "width": 1080,
+  "height": 1350,
+  "slides": [
+    {
+      "id": "slide_1_cover",
+      "type": "cover",
+      "badge": "HOLIDAY LOOKBOOK 2026",
+      "headline": "IT'S TIME: CHRISTMAS PARTY FIT IDEAS",
+      "subheadline": "4 Stunning Outfits Generated in Seconds with MagicSwap AI",
+      "heroImageUrl": "raw_ai/female_tryon/outfit_01_deep_red.png",
+      "ctaText": "SWIPE TO EXPLORE LOOKS ->"
+    },
+    {
+      "id": "slide_2_outfit_1",
+      "type": "outfit",
+      "outfitIndex": 1,
+      "badge": "LOOK 01 / GALA NIGHT",
+      "headline": "Deep Red Velvet Gown",
+      "subheadline": "Warm Ambient Chandelier Tone",
+      "outfitName": "Deep Red Velvet Gown",
+      "beforeImageUrl": "raw_ai/female_tryon/selfie_base.png",
+      "afterImageUrl": "raw_ai/female_tryon/outfit_01_deep_red.png",
+      "promptSnippet": "Elegance tailored velvet gown, soft holiday candle glow"
+    },
+    {
+      "id": "slide_3_outfit_2",
+      "type": "outfit",
+      "outfitIndex": 2,
+      "badge": "LOOK 02 / ROOFTOP CHIC",
+      "headline": "Crimson Tweed Two-Piece",
+      "subheadline": "Cocktail Hour Glamour",
+      "outfitName": "Crimson Tweed Set",
+      "beforeImageUrl": "raw_ai/female_tryon/selfie_base.png",
+      "afterImageUrl": "raw_ai/female_tryon/outfit_02_crimson_tweed.png",
+      "promptSnippet": "Structured crimson tweed blazer with gold buttons"
+    },
+    {
+      "id": "slide_4_outfit_3",
+      "type": "outfit",
+      "outfitIndex": 3,
+      "badge": "LOOK 03 / RETRO VIBES",
+      "headline": "Polka Dot Silk Midi",
+      "subheadline": "Playful Festive Parisian Mood",
+      "outfitName": "Polka Dot Retro Silk",
+      "beforeImageUrl": "raw_ai/female_tryon/selfie_base.png",
+      "afterImageUrl": "raw_ai/female_tryon/outfit_03_polka_dot.png",
+      "promptSnippet": "1950s silk polka dot slip dress, holiday bokeh background"
+    },
+    {
+      "id": "slide_5_outfit_4",
+      "type": "outfit",
+      "outfitIndex": 4,
+      "badge": "LOOK 04 / CANON FLASH AESTHETIC",
+      "headline": "G7X Flash Party Mini",
+      "subheadline": "Direct Flash Nightlife Energy",
+      "outfitName": "G7X Flash Night Fit",
+      "beforeImageUrl": "raw_ai/female_tryon/selfie_base.png",
+      "afterImageUrl": "raw_ai/female_tryon/outfit_04_g7x_flash.png",
+      "promptSnippet": "Compact camera direct xenon flash, silver metallic texture"
+    },
+    {
+      "id": "slide_6_outro",
+      "type": "outro",
+      "badge": "TRY IT NOW",
+      "headline": "No fitting room. Just MagicSwap.",
+      "tagline": "Swap outfits, hair, relight photos & make viral videos in seconds.",
+      "ctaHeadline": "No fitting room. Just MagicSwap",
+      "brandLogoUrl": "brand/magicswap_logo.svg",
+      "appStoreBadgeUrl": "brand/badge_app_store.svg",
+      "googlePlayBadgeUrl": "brand/badge_google_play.svg"
+    }
+  ]
+}
